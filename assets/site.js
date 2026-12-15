@@ -108,7 +108,7 @@ function renderWork(){
   document.querySelector('#work-count').textContent=english?`${matching.length} ${matching.length===1?'project':'projects'}`:`${matching.length} ${matching.length===1?'lavoro':'lavori'}`;
   if(workToggle){workToggle.hidden=matching.length<=limit&&!workOpen||workFilter!=='all';workToggle.setAttribute('aria-expanded',String(workOpen));workToggle.textContent=workOpen?(english?'Show fewer projects':'Mostra meno lavori'):(english?`Show all ${matching.length} projects`:`Mostra tutti i ${matching.length} lavori`);}
 }
-workToggle?.addEventListener('click',()=>{workOpen=!workOpen;renderWork();if(!workOpen)document.querySelector('#lavori').scrollIntoView();track('archive_open');});
+workToggle?.addEventListener('click',()=>{workOpen=!workOpen;renderWork();if(!workOpen)document.querySelector('#archivio').scrollIntoView();track('archive_open');});
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
   document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   workFilter=button.dataset.filter;renderWork();
@@ -125,6 +125,15 @@ if(preview&&workIndex&&matchMedia('(hover: hover) and (pointer: fine)').matches)
   workIndex.addEventListener('pointermove',event=>{x=event.clientX+24;y=event.clientY-preview.offsetHeight/2;if(!preview.classList.contains('is-on')){px=x;py=y;}frame??=requestAnimationFrame(move);});
   workIndex.addEventListener('pointerover',event=>{const link=event.target.closest('a[data-thumb]');if(!link)return;if(!img.src.endsWith(link.dataset.thumb))img.src=link.dataset.thumb;preview.classList.add('is-on');});
   workIndex.addEventListener('pointerleave',()=>preview.classList.remove('is-on'));
+}
+
+// Lavori scelti: con il puntatore sopra parte la clip muta del lavoro, come nell'apertura.
+if(matchMedia('(hover: hover) and (pointer: fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData){
+  document.querySelectorAll('.feature video[data-src]').forEach(video=>{
+    const card=video.closest('.feature');
+    card.addEventListener('pointerenter',()=>{if(!video.src)video.src=video.dataset.src;video.currentTime=0;video.play().then(()=>card.classList.add('is-playing')).catch(()=>{});});
+    card.addEventListener('pointerleave',()=>{video.pause();card.classList.remove('is-playing');});
+  });
 }
 
 // Apertura: clip e fotogrammi dei lavori si alternano a taglio netto. Sotto, la timeline:
@@ -177,7 +186,8 @@ async function loadViews(){
   }catch{/* Un dato non disponibile non viene presentato come zero. */}
 }
 // Entrate: ogni elemento sale una volta sola quando entra nello schermo.
-const revealTargets=document.querySelectorAll('.section-head, .stats, .channel-row, .service, .process, .about-picture, .about-copy, .contact-intro, .brief, .project-cta');
+const revealTargets=document.querySelectorAll('.section-head, .stats, .channel-row, .feature, .service, .process, .about-picture, .about-copy, .contact-intro, .brief, .next-project, .project-cta');
+document.querySelectorAll('.feature').forEach((el,i)=>el.style.setProperty('--delay',`${(i%3)*90}ms`));
 revealTargets.forEach(el=>el.classList.add('reveal'));
 const revealer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-in');revealer.unobserve(entry.target);}}),{rootMargin:'0px 0px -8% 0px'});
 const watchReveal=()=>document.querySelectorAll('.reveal:not(.is-in)').forEach(el=>revealer.observe(el));

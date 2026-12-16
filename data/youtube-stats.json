@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-16T02:20:03.879Z",
-  "totalViews": "2047566",
-  "videoCount": 112,
+  "updatedAt": "2026-12-16T12:32:18.146Z",
+  "totalViews": "2050216",
+  "videoCount": 113,
   "complete": true,
   "videos": [
     {
       "id": "0lcPlufhc7k",
-      "views": "38438"
+      "views": "38440"
     },
     {
       "id": "1Vf27p-9Ou8",
-      "views": "30642"
+      "views": "30646"
     },
     {
       "id": "1y90IaeRPj8",
@@ -22,7 +22,11 @@
     },
     {
       "id": "38BNk8yBqTU",
-      "views": "10814"
+      "views": "10818"
+    },
+    {
+      "id": "3Pg_rgaBszI",
+      "views": "2"
     },
     {
       "id": "3rfUZA-Um6c",
@@ -38,7 +42,7 @@
     },
     {
       "id": "76xq4314bHM",
-      "views": "7952"
+      "views": "7957"
     },
     {
       "id": "7JjjoHekQHo",
@@ -54,15 +58,15 @@
     },
     {
       "id": "8ttRy2tgqyU",
-      "views": "1867"
+      "views": "2008"
     },
     {
       "id": "ANVdnrqDdPk",
-      "views": "21583"
+      "views": "21586"
     },
     {
       "id": "A_b20EKGBuI",
-      "views": "6522"
+      "views": "6525"
     },
     {
       "id": "B9tJIddnPHs",
@@ -70,19 +74,19 @@
     },
     {
       "id": "BAldPB7JcJs",
-      "views": "2038"
+      "views": "2056"
     },
     {
       "id": "BS-deIGvXQ4",
-      "views": "29745"
+      "views": "29763"
     },
     {
       "id": "CfnQj9OZubQ",
-      "views": "11207"
+      "views": "11221"
     },
     {
       "id": "ChzDQ9tgCII",
-      "views": "10332"
+      "views": "10335"
     },
     {
       "id": "CyGrqQUGzd0",
@@ -90,7 +94,7 @@
     },
     {
       "id": "DGQkc8R-JPc",
-      "views": "44921"
+      "views": "44928"
     },
     {
       "id": "DI0r0O9jBiE",
@@ -102,7 +106,7 @@
     },
     {
       "id": "FmfsW_Otivs",
-      "views": "12277"
+      "views": "12278"
     },
     {
       "id": "Fpmpb7Eptgs",
@@ -114,7 +118,7 @@
     },
     {
       "id": "GRsIb6XfCq8",
-      "views": "8844"
+      "views": "8852"
     },
     {
       "id": "G_TqUIiHxjc",
@@ -130,7 +134,7 @@
     },
     {
       "id": "I9XrsDWsRb0",
-      "views": "469223"
+      "views": "469437"
     },
     {
       "id": "IpAVKQZlRCY",
@@ -146,7 +150,7 @@
     },
     {
       "id": "K-f3O39xRD4",
-      "views": "4780"
+      "views": "4784"
     },
     {
       "id": "KMMkdBiUxlI",
@@ -166,11 +170,11 @@
     },
     {
       "id": "LwK-rT8B-Qg",
-      "views": "27175"
+      "views": "27177"
     },
     {
       "id": "NckJ-M8eAtk",
-      "views": "2524"
+      "views": "2527"
     },
     {
       "id": "OBCcD8aqRZU",
@@ -182,7 +186,7 @@
     },
     {
       "id": "PYKwVyr5N8c",
-      "views": "6146"
+      "views": "6154"
     },
     {
       "id": "Pg9wVgCvzsw",
@@ -190,15 +194,15 @@
     },
     {
       "id": "QcDI_U2xHi0",
-      "views": "9997"
+      "views": "10009"
     },
     {
       "id": "S_tlFi_2M28",
-      "views": "57466"
+      "views": "57503"
     },
     {
       "id": "SfpWRRDZydU",
-      "views": "8875"
+      "views": "8876"
     },
     {
       "id": "TEUH6yG_IVc",
@@ -206,7 +210,7 @@
     },
     {
       "id": "TIKiKkk2t9A",
-      "views": "37745"
+      "views": "37756"
     },
     {
       "id": "Tl7e3HIeyXg",
@@ -214,43 +218,43 @@
     },
     {
       "id": "TnHwGsh6aug",
-      "views": "18783"
+      "views": "18790"
     },
     {
       "id": "Ub-Rw68IkP8",
-      "views": "24292"
+      "views": "25803"
     },
     {
       "id": "V663yFJVEFM",
-      "views": "23344"
+      "views": "23347"
     },
     {
       "id": "V6KT1B_ydrM",
-      "views": "2474"
+      "views": "2478"
     },
     {
       "id": "V7cPCCaZotM",
-      "views": "68501"
+      "views": "68504"
     },
     {
       "id": "V_58wQ0FQb0",
-      "views": "20917"
+      "views": "20957"
     },
     {
       "id": "X1u-dUZCico",
-      "views": "12659"
+      "views": "12699"
     },
     {
       "id": "XjcGepDhQVM",
-      "views": "15445"
+      "views": "15446"
     },
     {
       "id": "YI8n7TLeuuo",
-      "views": "443"
+      "views": "447"
     },
     {
       "id": "Z4kQzDodir4",
-      "views": "43"
+      "views": "44"
     },
     {
       "id": "Zcdc35vHwjQ",
@@ -258,7 +262,7 @@
     },
     {
       "id": "_OwE0CeeznA",
-      "views": "30537"
+      "views": "30538"
     },
     {
       "id": "a2N1kuXLadI",
@@ -274,15 +278,15 @@
     },
     {
       "id": "cS-EcfL-M7M",
-      "views": "17458"
+      "views": "17460"
     },
     {
       "id": "f-2kl730l4Q",
-      "views": "7904"
+      "views": "7905"
     },
     {
       "id": "f1dr-D_jBSY",
-      "views": "42737"
+      "views": "42741"
     },
     {
       "id": "hD8ZznbrI8U",
@@ -290,7 +294,7 @@
     },
     {
       "id": "hvY2xwrxux4",
-      "views": "13561"
+      "views": "13567"
     },
     {
       "id": "iiFChGvqTWo",
@@ -298,7 +302,7 @@
     },
     {
       "id": "j8fPvL932es",
-      "views": "54918"
+      "views": "54997"
     },
     {
       "id": "jZCNAaDzrM0",
@@ -314,7 +318,7 @@
     },
     {
       "id": "mEen8M9Yg5M",
-      "views": "17356"
+      "views": "17373"
     },
     {
       "id": "nVuFhhDlVjc",
@@ -346,11 +350,11 @@
     },
     {
       "id": "q35u35pJnV4",
-      "views": "45589"
+      "views": "45590"
     },
     {
       "id": "sIhNfDjRb3Q",
-      "views": "31189"
+      "views": "31208"
     },
     {
       "id": "sPOsa5kYBbk",
@@ -358,23 +362,23 @@
     },
     {
       "id": "sa8IGZAdkUQ",
-      "views": "48016"
+      "views": "48023"
     },
     {
       "id": "tZDKmnDuM5A",
-      "views": "5963"
+      "views": "5980"
     },
     {
       "id": "tnXoEwYNfNs",
-      "views": "2125"
+      "views": "2126"
     },
     {
       "id": "tu4ix-NLKVI",
-      "views": "119556"
+      "views": "119588"
     },
     {
       "id": "u5xwcDVfk70",
-      "views": "65779"
+      "views": "65925"
     },
     {
       "id": "ufwl9k12owU",
@@ -382,7 +386,7 @@
     },
     {
       "id": "ugb-UxWUk2E",
-      "views": "20912"
+      "views": "20920"
     },
     {
       "id": "ujpTQd5wQsw",
@@ -390,23 +394,23 @@
     },
     {
       "id": "wWfvnAF58lc",
-      "views": "108615"
+      "views": "108640"
     },
     {
       "id": "wktBKFvysp4",
-      "views": "112"
+      "views": "115"
     },
     {
       "id": "wy7VoJbdfbc",
-      "views": "3938"
+      "views": "3940"
     },
     {
       "id": "x38uGvDo7cQ",
-      "views": "6732"
+      "views": "6733"
     },
     {
       "id": "xKL-bHJ0j3c",
-      "views": "18771"
+      "views": "18788"
     },
     {
       "id": "xU2FKKIwA_Q",
@@ -414,7 +418,7 @@
     },
     {
       "id": "xvzWj-RAtj8",
-      "views": "58690"
+      "views": "58696"
     },
     {
       "id": "y1dRfZjPBM4",
@@ -422,15 +426,15 @@
     },
     {
       "id": "yGVUGF1snY4",
-      "views": "13662"
+      "views": "13774"
     },
     {
       "id": "ywe7PppgMck",
-      "views": "243"
+      "views": "244"
     },
     {
       "id": "z2RJJLHCBdI",
-      "views": "27843"
+      "views": "27844"
     },
     {
       "id": "zD1AcuRxY7A",
@@ -450,7 +454,7 @@
     },
     {
       "id": "zupll4LtI-U",
-      "views": "3471"
+      "views": "3473"
     }
   ]
 }

@@ -70,6 +70,22 @@
       "thumbHeight": 1174
     },
     {
+      "disc": "systems",
+      "yt": 1,
+      "thumb": "img/copertine/lost-core.webp",
+      "meta": "Videogioco / Unreal Engine 5",
+      "title": "Lost Core",
+      "act": "video",
+      "arg": "3Pg_rgaBszI",
+      "slug": "lost-core",
+      "featured": false,
+      "kind": "Accademia",
+      "description": "Un platformer 2.5D di fantascienza per il corso di Game Engine. Un tasto cambia la vista tra 2D e 3D, con camera e movimento gestiti da Timeline. Fatto in Unreal Engine 5.5 solo con Blueprint, con una build per Windows.",
+      "thumbWidth": 1280,
+      "thumbHeight": 720,
+      "year": 2026
+    },
+    {
       "disc": "motion",
       "yt": 1,
       "thumb": "img/youtube/p06bGhyQclM.jpg",

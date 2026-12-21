@@ -311,7 +311,7 @@ export function translateHTML(html, missing){
     const keep = name === 'script' || name === 'style' || / translate="no"/.test(part) || / lang="en"/.test(part) && name !== 'html';
     if(!voids.has(name)) stack.push({name, keep, json: part.includes('application/ld+json')});
     if(keep && name !== 'img') return part.replace(translatable, (all, open, text, close) => open.includes('data-t-') || open.includes('aria-label') ? open + encode(translate(decode(text), missing)) + close : all);
-    if(keep || name === 'meta' && / (?:name="(?:viewport|theme-color|robots)"|property="og:(?:url|image|locale|type|site_name)(?::(?:width|height))?"|name="twitter:)/.test(part)) return part;
+    if(keep || name === 'meta' && / (?:name="(?:viewport|theme-color|color-scheme|robots)"|property="og:(?:url|image|locale|type|site_name)(?::(?:width|height))?"|name="twitter:)/.test(part)) return part;
     return part.replace(translatable, (_, open, text, close) => open + encode(translate(decode(text), missing)) + close);
   }).join('');
 }

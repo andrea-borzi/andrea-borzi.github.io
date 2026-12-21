@@ -43,7 +43,7 @@ export const lightbox = `<dialog class="screen screen--photo" id="lightbox" aria
 // Immagine con versioni leggere. sizes: quanto è larga a schermo. first: subito, senza attesa.
 export function picture(file, {root = '', alt = '', sizes = '100vw', first = false, attrs = ''} = {}){
   const {width, height} = imageSize(file), set = srcset(file, root);
-  return `<img src="${root}${e(file)}"${set.includes(',') ? ` srcset="${e(set)}" sizes="${e(sizes)}"` : ''} alt="${e(alt)}" width="${width}" height="${height}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${attrs ? ' ' + attrs : ''}>`;
+  return `<img src="${root}${e(file)}"${set.includes(',') ? ` srcset="${e(set)}" sizes="${e(sizes)}"` : ''} alt="${e(alt)}" width="${width}" height="${height}"${first ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"'}${attrs ? ' ' + attrs : ''}>`;
 }
 
 // Le clip dell'apertura hanno una versione per lo schermo grande e una per il telefono; partono solo quando servono.
@@ -81,7 +81,7 @@ export function document({title, description, page, image = 'og-image.jpg', imag
   const path = page.replace(/(^|\/)index\.html$/, '$1'), url = site.url + path;
   return `<!doctype html>
 <html lang="it"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>${e(title)}</title>
 <meta name="description" content="${e(description)}">
 <meta name="theme-color" content="#0f0f0e"><link rel="canonical" href="${url}">

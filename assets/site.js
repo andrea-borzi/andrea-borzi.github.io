@@ -163,18 +163,50 @@ if(titles.length){
   addEventListener('resize', refit);
 }
 
-// Da un elenco alla pagina del lavoro (e ritorno) la copertina si allarga e diventa il palco.
+// Da una pagina all'altra passa la testina. L'immagine toccata diventa quella principale della pagina del lavoro, e al
+// ritorno riprende il suo posto. Se dall'altra parte non c'è, la testina taglia anche lei.
 const pathOf = url => new URL(url, location).pathname;
-const coverOf = url => [...document.querySelectorAll('main a[href$=".html"]')].filter(link => pathOf(link.href) === pathOf(url)).map(link => link.querySelector('img') ?? link.closest('.work')?.querySelector('.work-media')).find(element => {const box = element?.getBoundingClientRect(); return box && box.bottom > 0 && box.top < innerHeight;});
-let cover = null;
+const inView = element => {const box = element?.getBoundingClientRect(); return Boolean(box?.width) && box.bottom > 0 && box.top < innerHeight;};
+const pictureOf = link => [link.matches('.take') ? link : link.querySelector('img'), link.closest('.work')?.querySelector('.work-media'), 'on' in link.dataset ? document.querySelector('.monitor-screen') : null].find(inView);
+const cardOf = (url, links = 'main a[href$=".html"]') => [clicked, ...document.querySelectorAll(links)].filter(link => link && pathOf(link.href) === pathOf(url)).map(pictureOf).find(Boolean);
+let clicked = null, cover = null;
 const nameCover = element => {if(cover) cover.style.viewTransitionName = ''; cover = element ?? null; if(cover) cover.style.viewTransitionName = 'cover';};
-addEventListener('pageswap', event => {if(event.viewTransition && event.activation?.entry?.url && !document.querySelector('#stage')) nameCover(coverOf(event.activation.entry.url));});
+// Tra una pagina e l'altra si ricorda solo quale immagine è partita: vale per questa scheda e si cancella all'arrivo.
+const note = value => {try{
+  const saved = JSON.parse(sessionStorage.getItem('cover'));
+  value ? sessionStorage.setItem('cover', JSON.stringify(value)) : sessionStorage.removeItem('cover');
+  return saved;
+}catch{return null;}};
+addEventListener('click', event => {clicked = event.target.closest?.('a[href]');}, {capture: true});
+addEventListener('pageswap', event => {
+  const to = event.viewTransition && event.activation?.entry?.url, card = to ? cardOf(to) : null;
+  const element = card ?? (to ? [document.querySelector('[data-picture]')].find(inView) : null);
+  nameCover(element);
+  note(element ? {card: Boolean(card), left: element.getBoundingClientRect().left, from: location.href, to} : null);
+});
+// Una pagina ripresa dalla memoria del browser può avere un appunto vecchio: vale solo se parla di questo arrivo.
+const arrival = () => {
+  const saved = note(null), {from, navigationType} = window.navigation?.activation ?? {};
+  return saved?.to === location.href ? saved : from?.url ? {card: navigationType !== 'traverse', left: 0, from: from.url} : null;
+};
 addEventListener('pagereveal', event => {
   nameCover(null);
-  if(!event.viewTransition || document.querySelector('#stage') || !window.navigation?.activation?.from?.url) return;
-  nameCover(coverOf(navigation.activation.from.url));
-  event.viewTransition.finished.finally(() => nameCover(null));
+  clicked = null;
+  delete root.dataset.cover;
+  const start = arrival();
+  if(!event.viewTransition || !start) return;
+  root.style.setProperty('--from', `${start.left}px`);
+  // Tornando all'apertura l'immagine rientra nella timeline, non nella clip in onda, che riparte per conto suo.
+  const element = start.card ? document.querySelector('[data-picture]') : cardOf(start.from, 'main a[href$=".html"]:not(.take)');
+  if(!inView(element)) return;
+  const image = element.matches('img') ? element : element.querySelector('img');
+  nameCover(element);
+  root.style.setProperty('--to', `${element.getBoundingClientRect().left}px`);
+  root.dataset.cover = image?.complete && image.naturalWidth ? 'new' : 'old';
+  event.viewTransition.finished.finally(() => {nameCover(null); delete root.dataset.cover;});
 });
+// Con il mouse la pagina si prepara mentre il puntatore è sul collegamento: al clic è pronta, immagini comprese.
+if(mouse && !light && HTMLScriptElement.supports?.('speculationrules')) document.head.append(Object.assign(document.createElement('script'), {type: 'speculationrules', textContent: '{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}'}));
 
 // Nel piè di pagina la testina segue il puntatore e taglia il nome in due.
 const sign = document.querySelector('.sign-name');

@@ -18,7 +18,7 @@ const intro = (p, {actions = '', extra} = {}) => `<div class="intro"><h1 transla
 // Il video parte dentro la pagina; senza JavaScript il collegamento porta a YouTube.
 function videoStage(p){
   const file = cover(p);
-  return `<div class="stage" id="stage" style="--ratio:${Math.max(ratio(file), 16 / 9).toFixed(4)}" data-video="${p.arg}" data-title="${e(p.title)}"${p.start ? ` data-start="${p.start}"` : ''}><a class="stage-play" href="${watch(p.arg, p.start)}" target="_blank" rel="noopener">${picture(file, {root, sizes: '100vw', first: true})}<span class="stage-label">Guarda il video${p.duration ? ` <span>${clock(p.duration - (p.start || 0))}</span>` : ''}</span></a></div>`;
+  return `<div class="stage" id="stage" data-picture style="--ratio:${Math.max(ratio(file), 16 / 9).toFixed(4)}" data-video="${p.arg}" data-title="${e(p.title)}"${p.start ? ` data-start="${p.start}"` : ''}><a class="stage-play" href="${watch(p.arg, p.start)}" target="_blank" rel="noopener">${picture(file, {root, sizes: '100vw', first: true})}<span class="stage-label">Guarda il video${p.duration ? ` <span>${clock(p.duration - (p.start || 0))}</span>` : ''}</span></a></div>`;
 }
 
 // I fotogrammi sono punti d'ingresso: un clic fa partire il video da quel momento.
@@ -47,7 +47,7 @@ function gallery(p, photos){
   let index = 0;
   return `<div class="gallery wrap" id="gallery" data-title="${e(p.title)}">${photoRows(photos).map(row => {
     const sum = row.reduce((total, {shape}) => total + shape, 0);
-    return `<div class="gallery-row">${row.map(({photo, shape}) => `<a href="${root}${photo}" style="--ratio:${shape.toFixed(4)}" data-photo="${index++}" aria-label="Fotografia ${index} di ${photos.length}">${picture(photo, {root, sizes: `(max-width:760px) 100vw, ${Math.ceil(96 * shape / sum)}vw`, first: index === 1})}</a>`).join('')}</div>`;
+    return `<div class="gallery-row">${row.map(({photo, shape}) => `<a href="${root}${photo}" style="--ratio:${shape.toFixed(4)}" data-photo="${index++}"${index === 1 ? ' data-picture' : ''} aria-label="Fotografia ${index} di ${photos.length}">${picture(photo, {root, sizes: `(max-width:760px) 100vw, ${Math.ceil(96 * shape / sum)}vw`, first: index === 1})}</a>`).join('')}</div>`;
   }).join('')}</div>`;
 }
 
@@ -74,17 +74,17 @@ export function projectPage(p, {photos, instagram, previous, next}){
     extra = lightbox;
   }
   else if(p.act === 'shorts'){
-    main = `<div class="wrap beside"><div class="beside-media beside-media--tall" id="post-stage">${picture(file, {root, sizes: '(max-width:760px) 100vw, 32vw', first: true})}</div><div class="beside-text">${intro(p)}${posts(instagram[p.arg])}</div></div>`;
+    main = `<div class="wrap beside"><div class="beside-media beside-media--tall" id="post-stage" data-picture>${picture(file, {root, sizes: '(max-width:760px) 100vw, 32vw', first: true})}</div><div class="beside-text">${intro(p)}${posts(instagram[p.arg])}</div></div>`;
     extra = consent;
   }
   else if(p.act === 'link'){
     const action = `<a class="button" href="${e(p.arg)}" target="_blank" rel="noopener">${openLabel[p.slug] || 'Apri il progetto'}</a>`;
     main = shape < 1.5
-      ? `<div class="wrap beside"><a class="beside-media" href="${e(p.arg)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${picture(file, {root, sizes: '(max-width:760px) 100vw, 56vw', first: true})}</a><div class="beside-text">${intro(p, {actions: action})}</div></div>`
-      : `<a class="stage stage--link" style="--ratio:${shape.toFixed(4)}" href="${e(p.arg)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${picture(file, {root, first: true})}</a><div class="wrap">${intro(p, {actions: action})}</div>`;
+      ? `<div class="wrap beside"><a class="beside-media" data-picture href="${e(p.arg)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${picture(file, {root, sizes: '(max-width:760px) 100vw, 56vw', first: true})}</a><div class="beside-text">${intro(p, {actions: action})}</div></div>`
+      : `<a class="stage stage--link" data-picture style="--ratio:${shape.toFixed(4)}" href="${e(p.arg)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${picture(file, {root, first: true})}</a><div class="wrap">${intro(p, {actions: action})}</div>`;
   }
   else{
-    main = `<div class="wrap beside" id="gallery" data-title="${e(p.title)}"><a class="beside-media" href="${root}${e(p.arg)}" data-photo="0" aria-label="Ingrandisci l’immagine">${picture(file, {root, sizes: '(max-width:760px) 100vw, 56vw', first: true})}</a><div class="beside-text">${intro(p)}</div></div>`;
+    main = `<div class="wrap beside" id="gallery" data-title="${e(p.title)}"><a class="beside-media" data-picture href="${root}${e(p.arg)}" data-photo="0" aria-label="Ingrandisci l’immagine">${picture(file, {root, sizes: '(max-width:760px) 100vw, 56vw', first: true})}</a><div class="beside-text">${intro(p)}</div></div>`;
     extra = lightbox;
   }
   const preview = `img/lavori/${p.slug}/anteprima.jpg`;

@@ -130,7 +130,8 @@ button { cursor: pointer; }
 @media (max-width: 60rem) { .section-head { grid-template-columns: 1fr; } }
 
 /* Apertura */
-.hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding-top: clamp(1.25rem, 2.2vw, 2.25rem); }
+/* Gli spazi si stringono anche in altezza: su uno schermo da portatile la striscia dei clip resta visibile. */
+.hero { --air: clamp(1.125rem, min(2.2vw, 2.6svh), 2.25rem); display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding-top: var(--air); }
 .hero > .wrap { container-type: inline-size; }
 .hero-title { font-size: 1rem; line-height: .83; white-space: nowrap; }
 .hero-title span { display: block; margin-left: calc(var(--l) * -1em); font-size: 12vw; font-size: calc(100cqi / var(--r)); letter-spacing: -.01em; }
@@ -139,12 +140,12 @@ button { cursor: pointer; }
   .hero-title { margin-left: calc(var(--l) * -1em); font-size: calc(100cqi / var(--r)); }
   .hero-title span { display: inline; margin: 0; font-size: inherit; }
 }
-.hero-intro { display: grid; grid-template-columns: minmax(0, 46rem) auto; align-items: end; justify-content: space-between; gap: 1.5rem 2rem; margin-top: clamp(1.25rem, 2.6vw, 2.5rem); }
+.hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 2rem; margin-top: clamp(1.25rem, min(2.6vw, 3svh), 2.5rem); }
 .hero-intro .lead { max-width: 38em; text-wrap: balance; }
-@media (max-width: 60rem) { .hero-intro { grid-template-columns: 1fr; } }
+@media (max-width: 63.99rem) { .hero-intro { grid-template-columns: 1fr; } }
 
-.cut { --rest: 66%; --edge-in: max(var(--pad), (100cqi - var(--max)) / 2); display: flex; flex: 1; flex-direction: column; margin-top: clamp(1.25rem, 2.2vw, 2.25rem); container-type: inline-size; }
-.cut-frame { position: relative; flex: 1; min-height: clamp(17rem, 27vw, 32rem); max-height: max(46vw, min(62vw, 34rem)); overflow: hidden; background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cut { --rest: 66%; --edge-in: max(var(--pad), (100cqi - var(--max)) / 2); display: flex; flex: 1; flex-direction: column; margin-top: var(--air); container-type: inline-size; }
+.cut-frame { position: relative; flex: 1; min-height: clamp(17rem, 24vw, 32rem); max-height: max(46vw, min(62vw, 34rem)); overflow: hidden; background: var(--surface); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .take { position: absolute; top: 0; bottom: 0; left: 0; width: var(--rest); overflow: hidden; }
 .take:nth-child(2) { left: var(--rest); width: calc(100% - var(--rest)); }
 .take img, .take video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50%) 50%; -webkit-user-drag: none; }
@@ -367,7 +368,7 @@ h1 { font-size: var(--h1); line-height: .88; }
 .stage iframe { display: block; width: 100%; height: 100%; border: 0; }
 .stage img { width: 100%; height: 100%; object-fit: cover; }
 .stage-play { display: block; height: 100%; }
-.stage-label { position: absolute; left: var(--edge); bottom: 0; display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: 0 1.5rem; background: var(--red); color: var(--graphite); font-weight: 600; font-size: var(--lead); transition: background-color .2s; }
+.stage-label { position: absolute; left: var(--edge); bottom: 0; display: flex; align-items: center; gap: .75rem; min-height: 4rem; padding: 0 1.5rem; background: var(--red); color: var(--graphite); font-weight: 600; font-size: var(--lead); clip-path: inset(0); transition: background-color .2s, clip-path .35s var(--cut); }
 .stage-label::before { content: ''; width: .75rem; height: 1rem; background: currentcolor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .stage-label span { font-weight: 400; font-variant-numeric: tabular-nums; }
 .stage-play:focus-visible { outline: 0; }
@@ -591,7 +592,8 @@ h1 { font-size: var(--h1); line-height: .88; }
 /* Movimento: tutto nasce dalla testina che taglia. --at è il punto in cui si trova: immagine e lama leggono lo stesso
    numero, quindi restano unite in ogni fotogramma. Vale per immagini, finestre, foto e passaggi tra pagine. */
 @property --at { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
-@keyframes cut-in { from { --at: 100%; } }
+@property --screen { syntax: '<number>'; inherits: true; initial-value: 0; }
+@keyframes cut-in { from { --at: 100%; --screen: 1; } }
 @keyframes blade { from, to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -603,7 +605,6 @@ h1 { font-size: var(--h1); line-height: .88; }
   .is-cut::before { opacity: 0; }
 }
 @media print { .will-cut > * { clip-path: none !important; } }
-#stage { view-transition-name: cover; }
 /* Da una pagina all'altra passa la stessa testina: la porta un elemento trasparente, colorato solo durante il taglio. */
 body::after { content: ''; position: fixed; inset: 0 auto 0 0; z-index: 30; width: 7px; pointer-events: none; view-transition-name: blade; }
 ::view-transition { animation: cut-in .5s var(--cut); }
@@ -611,7 +612,15 @@ body::after { content: ''; position: fixed; inset: 0 auto 0 0; z-index: 30; widt
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { clip-path: inset(0 0 0 var(--at)); animation: none; }
 ::view-transition-group(blade) { left: var(--at); height: 100%; background: var(--red); transform: translateX(-100%); animation: none; }
-::view-transition-old(cover), ::view-transition-new(cover) { height: 100%; object-fit: cover; }
+/* L'immagine del lavoro: una sola alla volta, niente dissolvenze. Se resta senza coppia la taglia la testina, che per lei
+   si trova a --screen larghezze di schermo, meno la distanza dell'immagine dal bordo sinistro (--from, --to). */
+::view-transition-old(cover), ::view-transition-new(cover) { height: 100%; object-fit: cover; animation: none; mix-blend-mode: normal; }
+::view-transition-old(cover) { clip-path: inset(0 calc(100% + var(--from, 0px) - var(--screen) * 100vw) 0 0); }
+::view-transition-new(cover):only-child { clip-path: inset(0 0 0 calc(var(--screen) * 100vw - var(--to, 0px))); }
+[data-cover="new"]::view-transition-old(cover), [data-cover="old"]::view-transition-new(cover) { display: none; }
+[data-cover="old"]::view-transition-old(cover) { clip-path: none; }
+/* Il pulsante del video entra quando l'immagine è arrivata al suo posto. */
+[data-cover] .stage-label { clip-path: inset(0 100% 0 0); transition: none; }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

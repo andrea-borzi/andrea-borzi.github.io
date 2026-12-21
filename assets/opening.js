@@ -41,6 +41,7 @@ if(cut){
 
   // Si muovono solo trasformazioni: il browser non deve ricalcolare la pagina a ogni fotogramma.
   let width = 0, height = 0, rest = .66, track = 0;
+  const spaces = [];
   function measure(){
     width = frame.clientWidth; height = frame.clientHeight; track = timeline.clientWidth;
     rest = parseFloat(getComputedStyle(cut).getPropertyValue('--rest')) / 100;
@@ -48,7 +49,7 @@ if(cut){
   const media = takes.map(take => {const image = take.querySelector('img'); return {layers: [...take.querySelectorAll('img, video')], ratio: image.getAttribute('width') / image.getAttribute('height'), focus: parseFloat(take.style.getPropertyValue('--focus')) / 100 || .5};});
   // Un lavoro occupa lo spazio tra left e right: l'immagine lo riempie tenendo al centro il punto importante.
   function place(k, left, right, level){
-    const {layers, ratio, focus} = media[k], space = right - left, scale = Math.max(1, space / (height * ratio));
+    const {layers, ratio, focus} = media[k], space = spaces[k] = right - left, scale = Math.max(1, space / (height * ratio));
     takes[k].style.transform = `translateX(${left}px)`;
     takes[k].style.zIndex = level;
     const move = `translate(${(space - height * ratio * scale) * focus}px, ${(height - height * scale) / 2}px) scale(${scale})`;
@@ -201,6 +202,9 @@ if(cut){
     if(key === 'k') setRunning(!running); else if(key === 'j') step(-1); else if(key === 'l') step(1); else return;
     event.preventDefault();
   });
+  // Uscendo dalla pagina la clip in onda si allarga nella pagina del lavoro: parte dallo spazio che occupa davvero.
+  addEventListener('pageswap', () => takes.forEach((take, k) => {take.style.width = `${spaces[k]}px`;}));
+  addEventListener('pageshow', () => takes.forEach(take => {take.style.width = '';}));
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     for(const k of live){const video = videoOf(k); if(video && running && !still) visible ? video.play().catch(() => {}) : video.pause();}

@@ -94,7 +94,7 @@ async function main(){
       if(archive[0] && !await exists(`img/youtube/${archive[0].id}.jpg`)) await downloadThumb(archive[0].id, 'maxresdefault', `img/youtube/${archive[0].id}.jpg`);
       let thumbs = 0;
       for(const video of archive){
-        if(await exists(`img/youtube/thumbs/${video.id}.jpg`) || await exists(`img/youtube/${video.id}.jpg`)) continue;
+        if(await exists(`img/youtube/thumbs/${video.id}.jpg`)) continue;
         if(await downloadThumb(video.id)) thumbs++;
       }
       console.log(`✓ ${channel.name}: ${archive.length} video (${source}), ${thumbs} nuove miniature.`);

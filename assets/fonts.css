@@ -12,3 +12,20 @@
   font-display: swap;
   src: url(./fonts/geist.woff2) format('woff2');
 }
+/* Caratteri di sistema con le stesse misure: finché i font arrivano, la pagina non si sposta. */
+@font-face {
+  font-family: 'Big Shoulders Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 76.86%;
+  ascent-override: 128%;
+  descent-override: 27.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 101.06%;
+  ascent-override: 99.45%;
+  descent-override: 29.2%;
+  line-gap-override: 0%;
+}

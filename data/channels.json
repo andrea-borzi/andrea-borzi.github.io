@@ -7,15 +7,11 @@
     "lang": "it",
     "since": "",
     "exclude": [],
-    "featured": false,
     "disc": "motion",
-    "thumb": "img/youtube/nYB5lpruJm4.jpg",
-    "thumbWidth": 1280,
-    "thumbHeight": 720,
-    "meta": "Automotive · Client",
-    "kind": "Collaborazione",
     "role": "Montaggio, testi, motion graphics, color e animazioni",
-    "description": "Contenuti editoriali dedicati al mondo automotive. Testi, montaggio e animazione lavorano insieme per dare struttura e ritmo alle informazioni."
+    "description": "Video lunghi su auto, SUV e pneumatici: cosa comprare, cosa evitare e perché. Curo testi, montaggio, motion graphics, color e animazioni.",
+    "topic": "Auto e motori",
+    "thumb": "img/youtube/nYB5lpruJm4.jpg"
   },
   {
     "slug": "mr-beaver",
@@ -25,13 +21,11 @@
     "lang": "en",
     "since": "",
     "exclude": [],
-    "featured": false,
     "disc": "motion",
-    "thumb": "",
-    "meta": "Canada · YouTube · EN",
-    "kind": "Collaborazione",
     "role": "Montaggio di tutti i video",
-    "description": "Un canale in inglese per chi vuole trasferirsi in Canada: costo della vita, casa, lavoro e cultura, raccontati senza filtri."
+    "description": "Un canale in inglese per chi vuole trasferirsi in Canada: costo della vita, casa, lavoro e cultura, raccontati senza filtri.",
+    "topic": "Vivere in Canada",
+    "notOnHome": ["ywe7PppgMck"]
   },
   {
     "slug": "mr-kangaroo",
@@ -41,12 +35,10 @@
     "lang": "en",
     "since": "",
     "exclude": [],
-    "featured": false,
     "disc": "motion",
-    "thumb": "",
-    "meta": "Australia · YouTube · EN",
-    "kind": "Collaborazione",
     "role": "Montaggio di tutti i video",
-    "description": "Un canale in inglese per chi vuole trasferirsi in Australia: costo della vita, casa, lavoro e cultura, raccontati senza filtri."
+    "description": "Un canale in inglese per chi vuole trasferirsi in Australia: costo della vita, casa, lavoro e cultura, raccontati senza filtri.",
+    "topic": "Vivere in Australia",
+    "notOnHome": ["BAldPB7JcJs"]
   }
 ]

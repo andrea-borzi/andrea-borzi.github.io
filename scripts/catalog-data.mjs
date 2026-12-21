@@ -64,12 +64,12 @@ export async function loadCatalog(){
     if(!channel.slug || !channel.name || !CHANNEL_ID.test(channel.channelId)) throw new Error(`Canale non valido in data/channels.json: ${channel.slug || channel.name || '?'}`);
     const videos = channelVideos(channel, await readJSON(`data/channels/${channel.slug}.json`, []));
     archives[channel.slug] = videos;
-    const cover = channel.thumb || (videos[0] && await thumbFor(videos[0].id)) || 'social-preview.png';
+    const latest = videos[0] && await thumbFor(videos[0].id);
     channelProjects.push({
-      disc: channel.disc || 'motion', thumb: cover, thumbWidth: channel.thumbWidth || 1280, thumbHeight: channel.thumbHeight || 720,
-      meta: channel.meta || 'YouTube', title: channel.name, act: 'channel', arg: channel.slug, slug: channel.slug,
-      featured: Boolean(channel.featured), kind: channel.kind || 'Collaborazione', role: channel.role || '', description: channel.description || '',
-      channelId: channel.channelId, handle: channel.handle || '', lang: channel.lang || 'it', videoCount: videos.length
+      title: channel.name, slug: channel.slug, disc: channel.disc || 'motion', act: 'channel', arg: channel.slug,
+      thumb: (channel.thumb && await exists(channel.thumb) ? channel.thumb : latest) || 'social-preview.png',
+      meta: 'Canale YouTube', topic: channel.topic || '', role: channel.role || '', description: channel.description || '',
+      channelId: channel.channelId, handle: channel.handle || '', lang: channel.lang || 'it', videoCount: videos.length, notOnHome: channel.notOnHome || []
     });
   }
 
@@ -83,11 +83,10 @@ export async function loadCatalog(){
     if(used.has(slug)) slug = `${slug}-${entry.id.toLowerCase()}`;
     used.add(slug);
     listed.unshift({
-      disc: entry.disc, thumb: await thumbFor(entry.id) || 'social-preview.png', thumbWidth: 1280, thumbHeight: 720,
-      meta: info.channel || 'YouTube', title, act: 'video', arg: entry.id, slug, featured: false,
-      kind: 'Progetto selezionato', description: info.channel ? `${title} · ${info.channel}` : title, ...(entry.role ? {role: entry.role} : {})
+      title, slug, disc: entry.disc, act: 'video', arg: entry.id, thumb: await thumbFor(entry.id) || 'social-preview.png',
+      meta: 'Video', ...(entry.role ? {role: entry.role} : {}), description: info.channel ? `Video per il canale ${info.channel}.` : ''
     });
   }
 
-  return {showreel: portfolio.showreel, projects: [...channelProjects, ...listed, ...portfolio.projects], photos: portfolio.photos, instagram: portfolio.instagram, archives};
+  return {showreel: portfolio.showreel, showreelDuration: portfolio.showreelDuration, reel: portfolio.reel, projects: [...channelProjects, ...listed, ...portfolio.projects], photos: portfolio.photos, instagram: portfolio.instagram, archives};
 }

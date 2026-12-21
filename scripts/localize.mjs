@@ -1,42 +1,48 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {translateHTML} from '../assets/i18n.mjs';
-import {sections} from './privacy-content.mjs';
-import {loadCatalog} from './catalog-data.mjs';
-const base='https://andrea-borzi.github.io/';
-const data=await loadCatalog();
-function enhance(html,path,english=false){
- const project=path.startsWith('projects/'),prefix=english?(project?'../../':'../'):(project?'../':'');
- const home=english?(project?'../index.html':'index.html'):(project?'../index.html':'index.html');
- const it=english?prefix+path:(project?'../':'')+path;
- const en=english?(project?'../':'')+path:prefix+'en/'+path;
- html=html.replace(/<div class="language-switch"[\s\S]*?<\/div>/g,'').replace(/<div class="legal-links"[\s\S]*?<\/div>/g,'');
- html=html.replace('</nav>',`<div class="language-switch" aria-label="${english?'Language':'Lingua'}"><a data-language href="${it}" lang="it" hreflang="it" ${!english?'aria-current="page"':''}>ITA</a><span aria-hidden="true">/</span><a data-language href="${en}" lang="en" hreflang="en" ${english?'aria-current="page"':''}>ENG</a></div></nav>`);
- html=html.replace('</footer>',`<div class="legal-links"><a href="${project?'../':''}privacy.html">${english?'Privacy & cookies':'Privacy e cookie'}</a><button type="button" data-revoke>${english?'Disable external content':'Disattiva contenuti esterni'}</button><span id="privacy-status" role="status"></span></div></footer>`);
- html=html.replace(/<link rel="alternate"[^>]+>/g,'');
- const clean=path==='index.html'?'':path;
- html=html.replace('</head>',`<link rel="alternate" hreflang="it" href="${base+clean}"><link rel="alternate" hreflang="en" href="${base+'en/'+clean}"><link rel="alternate" hreflang="x-default" href="${base+clean}"></head>`);
- return html;
+// Versioni inglesi in /en/, privacy nelle due lingue e sitemap. La cartella en/ ripete la struttura del sito italiano.
+import {readFile, writeFile, mkdir} from 'node:fs/promises';
+import {translations, translateHTML} from './i18n.mjs';
+import {applyFit} from './fit.mjs';
+import {document, firstSentence, site} from './page.mjs';
+import {sections, updated} from './privacy-content.mjs';
+
+// Le schede in homepage mostrano solo la prima frase della descrizione: vale anche per la traduzione.
+for(const [text, english] of Object.entries(translations)){const short = firstSentence(text); if(short !== text && !translations[short]) translations[short] = firstSentence(english);}
+
+const asset = /^(?:\.\.\/)*(?:assets|img|data|favicon|apple-touch-icon|og-image|social-preview)/;
+const public_ = path => path.replace(/(^|\/)index\.html$/, '$1');
+
+// Da en/ si sale di una cartella in più per immagini, stili e script; i collegamenti tra pagine restano dentro en/.
+function movePaths(html){
+  const move = url => asset.test(url) ? `../${url}` : url;
+  return html.replace(/\s(href|src|poster|srcset|data-(?!t-)[\w-]+)="([^"]*)"/g, (_, name, value) => ` ${name}="${name === 'srcset' ? value.split(/,\s*/).map(move).join(', ') : move(value)}"`);
 }
-for(const path of ['index.html',...data.projects.map(p=>`projects/${p.slug}.html`)]){
- let it=await readFile(path,'utf8');it=enhance(it,path);await writeFile(path,it);
- let en=translateHTML(it).replace('<html lang="it">','<html lang="en">').replace('content="it_IT"','content="en_GB"');
- // Resolve local paths from the parallel /en/ directory, keeping project links within English.
- en=en.replace(/((?:href|src|poster|data-thumb)=")([^"#]+)(")/g,(all,a,v,b)=>{
-  if(/^(https?:|mailto:|data:)/.test(v))return all;
-  if(v.startsWith('../assets/')||v.startsWith('../img/')||/^\.\.\/(favicon\.(png|svg|ico)|apple-touch-icon\.png|social-preview\.png)$/.test(v))return a+'../'+v+b;
-  if(/^(assets\/|img\/|favicon\.(png|svg|ico)|apple-touch-icon\.png|social-preview\.png)/.test(v))return a+'../'+v+b;
-  return all;
- });
- if(path==='index.html')en=en.replace(/og-image\.jpg/g,'og-image-en.jpg');
- en=en.replace(/(rel="canonical" href="|property="og:url" content=")https:\/\/andrea-borzi.github.io\//g,'$1'+base+'en/');
- en=en.replaceAll('Un%20progetto%20con%20Andrea','A%20project%20with%20Andrea');
- en=enhance(en,path,true);await mkdir('en/projects',{recursive:true});await writeFile('en/'+path,en);
+
+export function toEnglish(html, path, missing){
+  const depth = '../'.repeat(path.split('/').length - 1), italian = `${depth}../${public_(path)}`;
+  let page = movePaths(translateHTML(html, missing)).replace('<html lang="it">', '<html lang="en">').replace('content="it_IT"', 'content="en_GB"');
+  page = page.replace(/<a class="language"[^>]*>[^<]*<\/a>/g, `<a class="language" data-language href="${italian}" hreflang="it" lang="it">Italiano</a>`);
+  page = page.replace(/((?:rel="canonical" href|property="og:url" content)=")https:\/\/andrea-borzi\.github\.io\//g, `$1${site.url}en/`).replace(/og-image\.jpg/g, 'og-image-en.jpg');
+  return applyFit(page);
 }
-for(const english of [false,true]){
- const prefix=english?'../':'';
- let html=`<!doctype html><html lang="${english?'en':'it'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy & cookies — Andrea Borzì</title><link rel="canonical" href="${base}${english?'en/':''}privacy.html"><link rel="stylesheet" href="${prefix}assets/fonts.css"><link rel="stylesheet" href="${prefix}assets/site.css"><script type="module" src="${prefix}assets/site.js"></script></head><body><header class="nav"><a class="brand" href="index.html">Andrea Borzì</a><nav aria-label="${english?'Main navigation':'Menu principale'}"><a class="nav-link" href="index.html">Portfolio</a></nav></header><main class="legal-page wrap"><h1>Privacy & cookies</h1><p>${english?'Last updated: 24 September 2026. Information under GDPR Article 13.':'Aggiornamento: 24 settembre 2026. Informativa ai sensi dell’art. 13 GDPR.'}</p>${sections.map(s=>`<section><h2>${s[english?1:0]}</h2><p>${s[english?3:2]}</p></section>`).join('')}</main><footer class="footer-simple wrap"><span>Andrea Borzì · ${english?'Video editor and motion designer':'Video editor e motion designer'} · Catania</span></footer></body></html>`;
- html=enhance(html,'privacy.html',english);await writeFile((english?'en/':'')+'privacy.html',html);
+
+function privacyPage(english){
+  const root = english ? '../' : '', language = english ? 1 : 0;
+  const main = `<div class="wrap legal"><h1>${english ? 'Privacy and cookies' : 'Privacy e cookie'}</h1><p>${updated[language]}</p>${sections.map(s => `<section><h2>${s[language]}</h2><p>${s[language + 2]}</p></section>`).join('')}</div>`;
+  const page = document({title: 'Privacy e cookie, Andrea Borzì', description: 'Come questo sito tratta i dati di chi lo visita: hosting, contatti, YouTube e Instagram.', page: 'privacy.html', root: '', bodyClass: 'legal-page', main: '<!-- testo -->'});
+  return (english ? toEnglish(page, 'privacy.html') : page).replace('<!-- testo -->', () => main.replaceAll('href="img', `href="${root}img`));
 }
-const paths=['', 'privacy.html',...data.projects.map(p=>`projects/${p.slug}.html`)];
-await writeFile('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.flatMap(p=>[p,'en/'+p]).map(p=>`<url><loc>${base+p}</loc></url>`).join('')}</urlset>`);
-console.log('English pages, language links and privacy notices generated.');
+translations['Privacy e cookie, Andrea Borzì'] = 'Privacy and cookies, Andrea Borzì';
+translations['Come questo sito tratta i dati di chi lo visita: hosting, contatti, YouTube e Instagram.'] = 'How this site handles visitors’ data: hosting, contacts, YouTube and Instagram.';
+
+export async function localize(paths, projects){
+  const missing = new Set();
+  await mkdir('en/projects', {recursive: true});
+  for(const path of paths) await writeFile(`en/${path}`, toEnglish(await readFile(path, 'utf8'), path, missing));
+  await writeFile('privacy.html', privacyPage(false));
+  await writeFile('en/privacy.html', privacyPage(true));
+  for(const {title} of projects) missing.delete(title);
+  if(missing.size) console.warn(`Testi senza traduzione in scripts/i18n.mjs (${missing.size}):\n${[...missing].map(text => `  ${text}`).join('\n')}`);
+  const urls = [...paths.map(public_), 'privacy.html'].flatMap(path => [path, `en/${path}`]);
+  await writeFile('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(path => `  <url><loc>${site.url}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
+  console.log(`Versione inglese: ${paths.length + 1} pagine.`);
+}

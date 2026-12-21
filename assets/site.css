@@ -28,7 +28,7 @@
   --edge: max(var(--pad), (100% - var(--max)) / 2);
   --gap: clamp(.625rem, 1.1vw, 1.125rem);
   --under-stage: clamp(1.5rem, 2.2vw, 2.25rem);
-  --h1: clamp(3.5rem, min(9.4vw, 14svh), 10rem);
+  --h1: clamp(3.5rem, min(9.4vw, 14vh), 10rem);
   --section: clamp(5rem, 9.6vw, 10rem);
   --bar: 4rem;
   --cut: cubic-bezier(.7, 0, .15, 1);
@@ -133,7 +133,7 @@ button { cursor: pointer; }
 
 /* Apertura */
 /* Gli spazi si stringono anche in altezza: su uno schermo da portatile la striscia dei clip resta visibile. */
-.hero { --air: clamp(1.125rem, min(2.2vw, 2.6svh), 2.25rem); display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding-top: var(--air); }
+.hero { --air: clamp(1.125rem, min(2.2vw, 2.6vh), 2.25rem); display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding-top: var(--air); }
 .hero > .wrap { container-type: inline-size; }
 .hero-title { font-size: 1rem; line-height: .83; white-space: nowrap; }
 .hero-title span { display: block; margin-left: calc(var(--l) * -1em); font-size: 12vw; font-size: calc(100cqi / var(--r)); letter-spacing: -.01em; }
@@ -142,7 +142,7 @@ button { cursor: pointer; }
   .hero-title { margin-left: calc(var(--l) * -1em); font-size: calc(100cqi / var(--r)); }
   .hero-title span { display: inline; margin: 0; font-size: inherit; }
 }
-.hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 2rem; margin-top: clamp(1.25rem, min(2.6vw, 4.2svh), 2.5rem); }
+.hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 2rem; margin-top: clamp(1.25rem, min(2.6vw, 4.2vh), 2.5rem); }
 .hero-intro .lead { max-width: 38em; text-wrap: balance; }
 @media (max-width: 63.99rem) { .hero-intro { grid-template-columns: 1fr; } }
 

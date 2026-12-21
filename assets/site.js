@@ -140,6 +140,29 @@ if(!calm && !returning && 'IntersectionObserver' in window){
   });
 }
 
+// I titoli larghi quanto la pagina si basano sulle misure del font. Se il sistema arrotonda le lettere, o usa il font
+// di riserva, la misura si corregge sul testo reale e il titolo resta a filo dei margini.
+const titles = [...document.querySelectorAll('[data-fit], [data-fit-number]')].map(title => ({title, ratio: Number(title.style.getPropertyValue('--r')), advance: Number(title.style.getPropertyValue('--w'))}));
+if(titles.length){
+  const range = document.createRange();
+  const apply = (title, value) => {if(Number(title.style.getPropertyValue('--r')) !== value) title.style.setProperty('--r', value);};
+  const refit = () => {for(const {title, ratio, advance} of titles){
+    let value = ratio, best = ratio, least = 1;
+    for(let pass = 0; pass < 5 && least > .001; pass++){
+      apply(title, value);
+      range.selectNodeContents(title);
+      const scale = range.getBoundingClientRect().width / parseFloat(getComputedStyle(title).fontSize) / advance;
+      if(Math.abs(scale - 1) > .3) break;
+      const gap = Math.abs(ratio * scale / value - 1);
+      if(gap < least){least = gap; best = value;}
+      value = ratio * scale;
+    }
+    apply(title, best);
+  }};
+  document.fonts.ready.then(refit);
+  addEventListener('resize', refit);
+}
+
 // Da un elenco alla pagina del lavoro (e ritorno) la copertina si allarga e diventa il palco.
 const pathOf = url => new URL(url, location).pathname;
 const coverOf = url => [...document.querySelectorAll('main a[href$=".html"]')].filter(link => pathOf(link.href) === pathOf(url)).map(link => link.querySelector('img') ?? link.closest('.work')?.querySelector('.work-media')).find(element => {const box = element?.getBoundingClientRect(); return box && box.bottom > 0 && box.top < innerHeight;});

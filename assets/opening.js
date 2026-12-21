@@ -21,21 +21,20 @@ if(cut){
 
   const videoOf = i => takes[wrap(i)].querySelector('video');
   function prepare(i){
-    const take = takes[wrap(i)], video = videoOf(i), image = take.querySelector('img');
-    image.loading = 'eager';
+    const video = videoOf(i);
+    takes[wrap(i)].querySelector('img').loading = 'eager';
     if(video && !still && !video.src){video.src = small.matches ? video.dataset.small : video.dataset.src; video.preload = 'auto';}
   }
   function start(i){
     const video = videoOf(i);
     if(!video || still) return;
     prepare(i);
-    video.currentTime = 0;
+    if(video.currentTime > .1) video.currentTime = 0;
     if(running) video.play().catch(() => {});
   }
   function stop(i){
-    const video = videoOf(i);
     takes[wrap(i)].classList.remove('is-live');
-    video?.pause();
+    videoOf(i)?.pause();
   }
   takes.forEach(take => take.querySelector('video')?.addEventListener('playing', () => take.classList.add('is-live')));
 
@@ -84,8 +83,10 @@ if(cut){
       kind.textContent = take.dataset.tKind;
       next.textContent = takes[wrap(current + 1)].dataset.title;
       clips.forEach((clip, k) => k === current ? clip.setAttribute('aria-current', 'true') : clip.removeAttribute('aria-current'));
-      prepare(current + 1);
-      takes[wrap(current + 2)].querySelector('img').loading = 'eager';
+      for(const n of [1, 2]) takes[wrap(current + n)].querySelector('img').loading = 'eager';
+      // La clip dopo si scarica quando quella in onda può partire: su una rete lenta non si tolgono banda a vicenda.
+      const video = videoOf(current), load = () => prepare(current + 1);
+      if(video?.src && video.readyState < 3) video.addEventListener('canplay', load, {once: true}); else load();
     }
   }
 
@@ -101,7 +102,8 @@ if(cut){
   let drawn = null;
   function render(p){if(p !== drawn){drawn = p; draw(p);}}
   function loop(now){
-    const delta = Math.min(now - last, 100);
+    // Il primo fotogramma può portare un orario precedente a last: il tempo non torna mai indietro.
+    const delta = Math.max(0, Math.min(now - last, 100));
     last = now;
     if(glide){
       const t = Math.min(1, (now - glide.start) / glide.time);

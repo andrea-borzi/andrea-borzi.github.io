@@ -8,6 +8,7 @@ import {projectPage} from './project-page.mjs';
 import {channelPage} from './channel-page.mjs';
 import {worksPage} from './works-page.mjs';
 import {notFoundPage} from './not-found-page.mjs';
+import {joinShortWords} from './typography.mjs';
 
 const catalog = await loadCatalog(), {projects, photos, instagram, archives} = catalog;
 const stats = await readJSON('data/youtube-stats.json', {});
@@ -52,4 +53,5 @@ await localize(['index.html', ...Object.keys(pages)], projects);
 await rm('_site', {recursive: true, force: true});
 await mkdir('_site', {recursive: true});
 for(const item of ['index.html', '404.html', 'en', 'privacy.html', 'assets', 'data', 'img', 'projects', 'favicon.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'social-preview.png', 'og-image.jpg', 'og-image-en.jpg']) await cp(item, `_site/${item}`, {recursive: true});
+for(const file of await readdir('_site', {recursive: true})) if(file.endsWith('.html')) await writeFile(`_site/${file}`, joinShortWords(await readFile(`_site/${file}`, 'utf8')));
 await writeFile('_site/.nojekyll', '');

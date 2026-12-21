@@ -25,7 +25,7 @@ if(monitor && index && mouse){
   const COLUMNS = 5, ROWS = 4;
   const still = monitor.querySelector('.monitor-screen img'), film = monitor.querySelector('.monitor-film');
   const track = monitor.querySelector('.monitor-track'), time = monitor.querySelector('.monitor-time'), text = monitor.querySelector('.monitor-text');
-  const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+  const clock = seconds => {const s = Math.round(seconds); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;};
   let current = null;
 
   function open(link){

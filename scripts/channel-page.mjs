@@ -14,7 +14,7 @@ export function channelPage(p, {videos, views, others}){
 <section class="channel-videos wrap" aria-labelledby="videos-title"><div class="channel-tools"><h2 id="videos-title">Tutti i video</h2>${videos.length ? `<div class="tools"><label class="search"><span>Cerca</span><input type="search" id="video-search" autocomplete="off"></label><div class="filters" role="group" aria-label="Ordina i video"><button type="button" data-sort="date" aria-pressed="true">I più recenti</button><button type="button" data-sort="count" aria-pressed="false">I più visti</button></div></div>` : ''}</div>
 <p class="search-status" id="search-status" role="status" data-t-one="1 video" data-t-many="video" data-t-none="Nessun video con queste parole.">${videos.length ? `${videos.length} video` : 'I video compaiono qui dopo il prossimo aggiornamento.'}</p>
 <ol class="tiles" id="tiles" data-playlist>${tiles}</ol></section>
-${others.length === 2 ? `<nav class="other-channels" aria-label="Altri canali"><a href="${others[0].slug}.html" translate="no">${e(others[0].title)}</a>${head}<a href="${others[1].slug}.html" translate="no">${e(others[1].title)}</a></nav>` : ''}`;
+${others.length === 2 ? `<nav class="other-channels" aria-label="Altri canali"><a href="${others[0].slug}.html"><span>Un altro canale</span> <strong translate="no">${e(others[0].title)}</strong></a>${head}<a href="${others[1].slug}.html"><span>Un altro canale</span> <strong translate="no">${e(others[1].title)}</strong></a></nav>` : ''}`;
   const preview = `img/lavori/${p.slug}/anteprima.jpg`;
   return document({
     title: `${p.title}, canale YouTube montato da Andrea Borzì`, description: p.description, page: `projects/${p.slug}.html`,

@@ -6,6 +6,7 @@ import {translate, translateHTML} from './i18n.mjs';
 import {toEnglish} from './localize.mjs';
 import {since, firstSentence, clock} from './page.mjs';
 import {photoRows} from './project-page.mjs';
+import {joinShortWords} from './typography.mjs';
 
 test('la larghezza dei titoli segue il testo', () => {
   const short = fit('Zodiac'), long = fit('Zodiac Zodiac');
@@ -58,4 +59,10 @@ test('prima frase e durata', () => {
   assert.equal(firstSentence('Fatto con Kling 2.6 e altro'), 'Fatto con Kling 2.6 e altro');
   assert.equal(clock(74.7), '1:15');
   assert.equal(clock(3723), '1:02:03');
+});
+test('le parole di una lettera restano con la successiva, tranne in codice, titoli e moduli', () => {
+  const nb = '\u00a0';
+  assert.equal(joinShortWords('<p>testi e color, i brand è a posto</p>'), `<p>testi e${nb}color, i${nb}brand è${nb}a${nb}posto</p>`);
+  assert.equal(joinShortWords('<p>una casa <b>e</b> un video</p>'), '<p>una casa <b>e</b> un video</p>');
+  for(const kept of ['<title>A e B</title>', '<script>a = b + c</script>', '<form><label>Ciao e a presto</label></form>', '<a data-title="A e B">Serie C</a>']) assert.equal(joinShortWords(kept), kept);
 });

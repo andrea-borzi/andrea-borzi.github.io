@@ -20,6 +20,8 @@ export const translations = {
 'Torna su': 'Back to top',
 'Raccontami il tuo progetto': 'Tell me about your project',
 'Precedente': 'Previous',
+'Lavoro precedente': 'Previous project',
+'Lavoro successivo': 'Next project',
 'Successivo': 'Next',
 'Successiva': 'Next',
 'Apri su YouTube': 'Open on YouTube',
@@ -36,7 +38,7 @@ export const translations = {
 'Sviluppo web': 'Web development',
 'Video che si guardano': 'Videos people watch',
 'fino alla fine': 'to the end',
-'Sono Andrea Borzì. Monto video per YouTube e per i brand, da Catania: più di due milioni di views sui video passati dalla mia timeline.': 'I’m Andrea Borzì. I edit videos for YouTube and for brands, from Catania, Italy: over two million views on the videos that went through my timeline.',
+'Sono Andrea Borzì, da Catania. Monto video per YouTube e per i brand: più di due milioni di views sui video passati dalla mia timeline.': 'I’m Andrea Borzì, from Catania, Italy. I edit videos for YouTube and for brands: over two million views on the videos that went through my timeline.',
 'Guarda lo showreel': 'Watch the showreel',
 'Richiedi un preventivo': 'Request a quote',
 'Estratti dai lavori': 'Clips from the work',
@@ -240,7 +242,8 @@ export const translations = {
 'video': 'videos',
 '1 video': '1 video',
 'I video compaiono qui dopo il prossimo aggiornamento.': 'Videos appear here after the next update.',
-'Altri canali': 'Other channels'
+'Altri canali': 'Other channels',
+'Un altro canale': 'Another channel'
 };
 
 // Parole uguali nelle due lingue: servono solo a non segnalarle come mancanti.

@@ -1,63 +1,82 @@
-# Andrea Borzì — Visual Artist
+# Andrea Borzì, video editor e motion designer
 
-Portfolio statico, senza dipendenze di build. Node.js 22 consigliato.
+Portfolio statico, senza dipendenze. Serve solo Node.js 22.
 
 ## Anteprima e verifiche
 
 ```sh
-node scripts/build.mjs
+node scripts/build.mjs          # rigenera le pagine e la cartella _site
+node scripts/check.mjs          # collegamenti, immagini, titoli, lingue
 node --test scripts/*.test.mjs
-node scripts/check.mjs
-node scripts/serve.mjs
+node scripts/serve.mjs          # http://127.0.0.1:4173, finché resta aperto
 ```
-
-Aprire http://127.0.0.1:4173. Il server resta in esecuzione fino alla chiusura del processo.
 
 ## Dove modificare
 
-- `index.html`: testi e struttura della homepage. La selezione dei progetti viene prerenderizzata durante la build.
-- `assets/site.css`: identità visiva e layout responsive.
-- `assets/site.js`: dialoghi accessibili, filtri, gallerie, statistiche.
-- `data/portfolio.json`: progetti curati a mano, ID showreel, gallerie fotografiche e post Instagram. `featured: true` seleziona i progetti iniziali. `role` contiene solo ruoli confermati.
-- `data/channels.json`: i canali YouTube che monto. Per aggiungerne uno basta un nuovo blocco con `slug`, `name` e `channelId` (inizia con `UC`). `since` (es. `2026-01`) importa solo i video da quella data, `exclude` elenca gli ID da nascondere. Ogni canale ha una pagina in `projects/<slug>.html` con tutti i video e la ricerca.
-- `data/videos.txt`: video singoli. Una riga per video: `link | categoria | ruolo | titolo` (categorie: video, 3d, web, foto; ruolo e titolo facoltativi). Si può modificare anche dal sito di GitHub: al salvataggio il workflow legge titolo e copertina da YouTube e pubblica la scheda. Cancellare la riga toglie il video.
-- Generati, da non modificare a mano: `data/channels/<slug>.json` (archivio di ogni canale), `data/videos.json` (titoli letti da YouTube), `data/catalog.json` (catalogo unico letto dal sito), le miniature in `img/youtube/`.
-- `data/youtube-stats.json`: ultimo snapshot completo delle visualizzazioni, generato dall’API. Non compilare valori inventati a mano.
-- `projects/*.html` e `sitemap.xml`: generati da `scripts/build.mjs`; modificare il catalogo e rigenerare.
+- `index.html`: testi e struttura della homepage. Le parti tra commenti come `<!-- lavori-scelti -->` e `<!-- /lavori-scelti -->` le riscrive la build: si cambiano i dati, non quelle righe.
+- `data/portfolio.json`: i lavori curati a mano, lo showreel, l'apertura, le serie di foto e i post Instagram.
+- `data/channels.json`: i canali YouTube che monto. Per aggiungerne uno basta un blocco con `slug`, `name` e `channelId` (inizia con `UC`).
+- `data/videos.txt`: video singoli, uno per riga: `link | categoria | ruolo | titolo` (categorie: video, 3d, web, foto; ruolo e titolo facoltativi). Si può modificare anche dal sito di GitHub: al salvataggio il workflow legge titolo e copertina da YouTube e pubblica la scheda. Cancellare la riga toglie il video.
+- `assets/site.css`: tutto l'aspetto del sito. Colori, caratteri e misure stanno nelle prime righe.
+- `scripts/i18n.mjs`: le traduzioni inglesi. La build elenca i testi che ne sono privi.
+- `scripts/privacy-content.mjs`: l'informativa nelle due lingue. Aggiornare anche la data.
 
-La directory `_site` contiene esclusivamente il sito da pubblicare. Audit, script e documentazione interna non vengono inclusi nell’artefatto Pages.
+Generati, da non modificare a mano: `projects/`, `en/`, `privacy.html`, `404.html`, `sitemap.xml`, `data/channels/`, `data/videos.json`, `data/youtube-stats.json`, `img/youtube/`.
 
-## Attivare le visualizzazioni reali
+### Campi di un lavoro in `data/portfolio.json`
+
+| Campo | A cosa serve |
+| --- | --- |
+| `title`, `slug`, `meta`, `kind`, `year`, `description` | Titolo, indirizzo della pagina, che cos'è, contesto (Tesi, Accademia, Collaborazione), anno, testo. La prima frase della descrizione è quella che compare in homepage. |
+| `disc` | Categoria nell'elenco dei lavori: `motion`, `dimension`, `systems`, `light`. |
+| `act`, `arg` | Cosa mostra la pagina: `video` (ID YouTube), `photo` (serie di foto), `shorts` (post Instagram), `link` (un sito), `single` (una sola immagine). |
+| `thumb` | Copertina. Se esiste `img/lavori/<slug>/copertina.webp`, viene usata quella. |
+| `featured` | `true` lo mette tra i lavori scelti della homepage. |
+| `role` | Ruolo, solo se confermato. |
+| `duration`, `stills`, `start` | Durata in secondi, secondi dei fotogrammi mostrati nella pagina, secondo da cui parte il video. I fotogrammi sono `img/lavori/<slug>/01.webp` e seguenti, nello stesso ordine. |
+| `compare` | Coppie di immagini da confrontare con la testina, per esempio prima e dopo il color. |
+
+Nello stesso file, `reel` è l'apertura della homepage: lavoro, durata in millisecondi e punto da tenere al centro (`focus`, in percentuale). Le clip sono `img/reel/<ID>.mp4`, con la versione leggera per telefono `<ID>-s.mp4`.
+
+### Campi di un canale in `data/channels.json`
+
+`since` (per esempio `2026-01`) importa solo i video da quella data, `exclude` nasconde degli ID ovunque, `notOnHome` li toglie solo dalla homepage. Ogni canale importa tutti i video pubblicati, perché li monto tutti: se una collaborazione cambia, usare questi campi.
+
+### Immagini
+
+Le versioni piccole stanno accanto all'originale, in `w320`, `w480` e `w960`, con lo stesso nome: se ci sono, la pagina le propone al browser. `img/lavori/<slug>/scorri.webp` è la striscia di fotogrammi che scorre nell'elenco dei lavori, `anteprima.jpg` è l'immagine per la condivisione.
+
+## Com'è fatta l'interfaccia
+
+La testina rossa del logo A|B è l'unico gesto del sito: taglia da un lavoro all'altro in apertura, scopre le immagini, confronta prima e dopo, segna la voce attiva del menu, apre finestre e foto, accompagna il passaggio da una pagina all'altra. Nel CSS è il valore `--at`: immagine e lama leggono lo stesso numero.
+
+I titoli a tutta larghezza (homepage, canali, totale delle views) hanno la misura calcolata da `scripts/fit.mjs` sui contorni del carattere, salvati in `scripts/big-shoulders-800.json`. Se si cambia carattere, quel file va rifatto.
+
+Con "riduci movimento" attivo nel sistema il sito resta fermo e completo. Senza JavaScript si leggono e si aprono tutte le pagine.
+
+## Visualizzazioni reali
 
 1. Creare o scegliere un progetto in Google Cloud e abilitare **YouTube Data API v3**.
-2. Creare una chiave API e limitarla all’uso di YouTube Data API v3. Non usare una restrizione per referrer del browser: le richieste partono da GitHub Actions.
-3. Nel repository GitHub: **Settings → Secrets and variables → Actions → New repository secret**. Nome: `YOUTUBE_API_KEY`. Incollare il valore solo nel campo secret, non nel repository o nella chat.
-4. Per pubblicare con il workflow incluso: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-5. Dopo aver pubblicato il codice, aprire **Actions → Sync portfolio and publish → Run workflow**.
-6. Verificare il run e il JSON pubblicato: `updatedAt`, `videoCount`, `totalViews` e `complete: true`. Il sito mostrerà il totale con data dell’aggiornamento.
+2. Creare una chiave API limitata a YouTube Data API v3, senza restrizione per referrer: le richieste partono da GitHub Actions.
+3. Nel repository: **Settings → Secrets and variables → Actions → New repository secret**, nome `YOUTUBE_API_KEY`. Il valore va incollato solo lì.
+4. **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+5. **Actions → Sync portfolio and publish → Run workflow**, poi controllare `updatedAt`, `videoCount`, `totalViews` e `complete: true` in `data/youtube-stats.json`.
+
+Il totale comprende showreel, lavori con video (anche quelli di `videos.txt`) e tutti i video dei canali, contati una volta sola. Sono le views dei video su YouTube, non le visite al portfolio. In homepage la cifra grande riguarda solo i canali.
+
+Con la chiave si legge l'archivio completo dei canali; senza chiave si usa il feed RSS, che copre circa gli ultimi 15 video, e le views mostrano un trattino. Una risposta parziale o un errore non sovrascrive i dati precedenti. I video mancanti compaiono nel log: controllare prima di toglierli dal catalogo.
+
+Il workflow parte a ogni push e ogni giorno alle 06:17 UTC, con possibili ritardi. GitHub può sospendere i workflow programmati dopo un lungo periodo senza attività: si riattivano da Actions.
 
 Documentazione: [YouTube videos.list](https://developers.google.com/youtube/v3/docs/videos/list), [configurazione API](https://developers.google.com/youtube/v3/getting-started), [GitHub Pages con Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-Il contatore include showreel, tutti i progetti con `act: video` (anche quelli di `videos.txt`) e tutti i video dei canali in `channels.json`, deduplicati per ID. Non include Instagram. Somma le visualizzazioni complessive dei video su YouTube, non le visite al portfolio né utenti unici.
+## Privacy
 
-Con la chiave la sync dei canali legge l’intera playlist dei caricamenti (storico completo, video rimossi esclusi); senza chiave usa il feed RSS, che copre solo le ultime ~15 pubblicazioni, e le views mostrano un trattino. Una risposta API parziale o un errore non sovrascrive lo snapshot precedente. I video mancanti vengono elencati nel log: verificare disponibilità e catalogo. Non rimuovere video soltanto per far passare il test senza verificarne lo stato.
+- Nessun cookie, nessun localStorage, nessun servizio di statistiche. Caratteri (licenza OFL) e miniature sono nel repository: durante la consultazione non parte nessuna richiesta ai fornitori.
+- YouTube si carica quando chi visita avvia un video, tramite `youtube-nocookie.com`, senza un secondo avviso: è una scelta del titolare. Instagram chiede prima il consenso, che vale finché la pagina resta aperta. "Disattiva contenuti esterni", in fondo a ogni pagina, chiude tutto.
+- Il modulo di contatto prepara un messaggio WhatsApp o un'email sul dispositivo di chi scrive: il sito non riceve e non conserva nulla.
+- Se cambiano titolare, fornitori, statistiche, moduli o conservazione dei contatti, aggiornare l'informativa e verificare gli obblighi. Le scelte tecniche non sono una certificazione legale.
 
-Il workflow prova ad aggiornare feed e statistiche indipendentemente, pubblica gli ultimi dati validi e termina con errore segnalato se una sync è fallita. La pianificazione è giornaliera alle 06:17 UTC e GitHub può ritardare l’avvio. I workflow schedulati dei repository pubblici possono essere disattivati dopo inattività prolungata: controllare lo stato in Actions e riattivare se necessario.
+## Materiale che manca
 
-Ogni canale importa tutti i video pubblicati: Andrea li monta tutti. Se una collaborazione non copre più ogni pubblicazione, usare `since` o `exclude` in `channels.json`.
-
-## Misurazione
-
-Il sito emette eventi locali `portfolio:interaction` per apertura progetto, showreel, archivio e click di contatto. Non invia dati a un servizio analytics e non salva dati personali. Per misurare conversioni reali occorre scegliere e configurare un servizio; un click email non equivale a un contatto ricevuto.
-
-## Materiale editoriale ancora utile
-
-Testimonianze autentiche, ritratto/backstage e breakdown di lavorazione possono arricchire il sito in seguito. Non sono stati inventati. Le tavole AR sono dichiarate immagini di presentazione; una demo reale va fornita prima di promettere un’esperienza interattiva.
-
-## Lingue, immagini e privacy
-
-- Italiano alla radice, inglese in `/en/`. `assets/i18n.mjs` contiene le traduzioni dell’interfaccia; i titoli originali delle opere/video restano invariati. `scripts/localize.mjs` genera pagine inglesi, collegamenti lingua e sitemap durante la build.
-- Font con licenze OFL e miniature YouTube sono ospitati localmente: nessuna richiesta ai loro fornitori durante la normale consultazione. Le copertine sono salvate alla migliore risoluzione disponibile, senza ricompressione.
-- Originali necessari per migliorare ulteriormente: 360 Weekend, Mount Sinai e Girlfriend (480×360); Spot Levi’s ed Editor’s Life (640×480). Urban Heroes è un’immagine verticale 649×1174: viene mostrata intera, senza ritaglio panoramico. Sostituire i file e aggiornare thumbWidth/thumbHeight in data/portfolio.json quando disponibili.
-- Instagram richiede consenso nella galleria. Su richiesta del titolare, YouTube parte direttamente al clic mediante youtube-nocookie.com e autoplay=1, senza secondo avviso. Non è garantita assenza di cookie/trattamento dati né conformità del caricamento senza consenso separato. La scelta è solo in memoria e termina alla chiusura; nessun cookie o localStorage viene scritto dal portfolio. I cookie eventualmente impostati dai fornitori dopo il consenso vanno rimossi attraverso il browser. L’informativa descrive questo comportamento.
-- Informativa IT/EN in scripts/privacy-content.mjs. Titolare confermato: Andrea Borzì, privato. Se cambiano attività, titolare, fornitori, analytics, form o modalità di conservazione dei contatti, aggiornare l’informativa e verificare gli obblighi applicabili. Le modifiche tecniche non sono una certificazione legale universale né verificano licenze/liberatorie delle opere.
+Un ritratto, gli originali verticali di Urban Heroes (oggi c'è una sola immagine, presa da Instagram), originali più grandi di 360 Weekend, Mount Sinai, Girlfriend (480×360), Spot Levi's ed Editor's Life (640×480), e una descrizione per Silentropy e Trial. Finché non ci sono, il sito non li promette.

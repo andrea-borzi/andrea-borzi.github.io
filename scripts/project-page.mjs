@@ -60,8 +60,8 @@ const consent = `<template id="consent"><div class="consent"><h2>Riproduci un co
 const openLabel = {'cyberpunk-academy': 'Gioca', 'future-vibes-space': 'Entra nello spazio', 'html-portfolio': 'Apri il sito'};
 
 export function around(previous, next){
-  const side = (p, label, className) => `<a class="${className}" href="${p.slug}.html">${picture(cover(p), {root, sizes: '(max-width:760px) 100vw, 50vw'})}<span class="around-text"><span>${label}</span><strong translate="no">${e(p.title)}</strong></span></a>`;
-  return `<nav class="around" aria-label="Altri lavori">${side(previous, 'Prima', 'around-previous')}${head}${side(next, 'Dopo', 'around-next')}</nav>`;
+  const side = (p, label, className) => `<a class="${className}" href="${p.slug}.html">${picture(cover(p), {root, sizes: '(max-width:760px) 100vw, 50vw', attrs: ratio(cover(p)) < 1 ? 'style="object-position:50% 20%"' : ''})}<span class="around-text"><span>${label}</span><strong translate="no">${e(p.title)}</strong></span></a>`;
+  return `<nav class="around" aria-label="Altri lavori">${side(previous, 'Lavoro precedente', 'around-previous')}${head}${side(next, 'Lavoro successivo', 'around-next')}</nav>`;
 }
 
 export function projectPage(p, {photos, instagram, previous, next}){

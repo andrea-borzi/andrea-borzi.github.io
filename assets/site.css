@@ -140,7 +140,7 @@ button { cursor: pointer; }
   .hero-title { margin-left: calc(var(--l) * -1em); font-size: calc(100cqi / var(--r)); }
   .hero-title span { display: inline; margin: 0; font-size: inherit; }
 }
-.hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 2rem; margin-top: clamp(1.25rem, min(2.6vw, 3svh), 2.5rem); }
+.hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 2rem; margin-top: clamp(1.25rem, min(2.6vw, 4.2svh), 2.5rem); }
 .hero-intro .lead { max-width: 38em; text-wrap: balance; }
 @media (max-width: 63.99rem) { .hero-intro { grid-template-columns: 1fr; } }
 

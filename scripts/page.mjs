@@ -59,7 +59,7 @@ export function cover(p){
 }
 
 export const firstSentence = text => String(text ?? '').match(/^[\s\S]*?[.!?](?=\s+\p{Lu}|\s*$)/u)?.[0] ?? String(text ?? '');
-export const facts = (p, extra = []) => [p.kind, p.meta, ...extra, p.year].filter(Boolean).map(text => `<span>${e(text)}</span>`).join('');
+export const facts = (p, extra = []) => [p.kind, p.meta, ...extra, p.year].filter(Boolean).map(text => `<span>${e(text)}</span>`).join(' ');
 export const clock = seconds => {const s = Math.round(seconds), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, r = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;};
 export const number = value => new Intl.NumberFormat('it-IT', {useGrouping: 'always'}).format(value);
 export const longDate = value => new Intl.DateTimeFormat('it-IT', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome'}).format(new Date(value));

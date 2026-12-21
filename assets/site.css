@@ -221,7 +221,8 @@ button { cursor: pointer; }
 .work-text h3 a { text-decoration: none; }
 .work-text h3 a::after { content: ''; position: absolute; inset: 0; }
 .work-text p { max-width: min(36rem, 100% - 1rem); }
-.facts { display: flex; flex-wrap: wrap; gap: .125rem 1.25rem; color: var(--quiet); font-size: var(--meta); }
+.facts { color: var(--quiet); font-size: var(--meta); text-wrap: balance; }
+.facts span { display: inline-block; margin-right: 1rem; }
 .works--full .work-text { position: relative; padding-inline: var(--edge); }
 .work--series .work-media { display: flex; gap: var(--gap); aspect-ratio: auto; background: none; overflow: visible; }
 .work--series .work-media span { flex: var(--ratio) 1 0; min-width: 0; aspect-ratio: var(--ratio); overflow: hidden; }

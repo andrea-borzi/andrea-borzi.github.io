@@ -37,10 +37,11 @@
 .red { --ground: var(--red); --panel: #cf3622; --ink: var(--graphite); --quiet: var(--graphite); --accent: var(--graphite); --on-accent: var(--bone); }
 .paper { --ground: var(--bone); --panel: #dcd8d0; --ink: var(--graphite); --quiet: #55524b; --accent: var(--red-deep); --on-accent: var(--bone); }
 .red, .paper { background: var(--ground); color: var(--ink); }
+.red, .menu { -webkit-tap-highlight-color: rgb(15 15 14 / .2); }
 
 /* Base */
 *, ::before, ::after { box-sizing: border-box; }
-html { background: var(--graphite); color-scheme: dark; scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--graphite); color-scheme: dark; scroll-padding-top: var(--bar); -webkit-tap-highlight-color: rgb(232 67 46 / .3); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--body)/1.55 var(--text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-wrap: break-word; }
 main { display: block; overflow-x: clip; }
 h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
@@ -253,6 +254,7 @@ button { cursor: pointer; }
 .channel-head h3 { grid-row: span 2; }
 .stats { display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; }
 .stats dt { font-size: var(--meta); }
+@media (min-width: 22.5rem) and (max-width: 30rem) { .stats { display: grid; grid-template-columns: 1fr 1.25fr 1fr; column-gap: .75rem; } }
 .stats dd { font: 800 var(--h3)/1 var(--display); letter-spacing: 0; }
 .wall { display: flex; flex-wrap: wrap; margin-top: clamp(2rem, 3.5vw, 3.5rem); }
 .wall li { flex: 0 0 10%; aspect-ratio: 16 / 9; }

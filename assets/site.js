@@ -4,6 +4,8 @@ export const light = Boolean(navigator.connection?.saveData);
 export const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
 root.classList.add('js');
+// Lo scorrimento è morbido solo dentro la pagina: arrivando da un'altra si è subito nella sezione richiesta.
+addEventListener('load', () => setTimeout(() => root.classList.add('is-smooth'), 200));
 
 // Finestre a tutto schermo: chiusura dal pulsante o con Esc, la pagina sotto resta ferma.
 export function openDialog(dialog){

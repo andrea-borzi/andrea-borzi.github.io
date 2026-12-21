@@ -39,19 +39,34 @@ if(cut){
   }
   takes.forEach(take => take.querySelector('video')?.addEventListener('playing', () => take.classList.add('is-live')));
 
+  // Si muovono solo trasformazioni: il browser non deve ricalcolare la pagina a ogni fotogramma.
+  let width = 0, height = 0, rest = .66, track = 0;
+  function measure(){
+    width = frame.clientWidth; height = frame.clientHeight; track = timeline.clientWidth;
+    rest = parseFloat(getComputedStyle(cut).getPropertyValue('--rest')) / 100;
+  }
+  const media = takes.map(take => {const image = take.querySelector('img'); return {layers: [...take.querySelectorAll('img, video')], ratio: image.getAttribute('width') / image.getAttribute('height'), focus: parseFloat(take.style.getPropertyValue('--focus')) / 100 || .5};});
+  // Un lavoro occupa lo spazio tra left e right: l'immagine lo riempie tenendo al centro il punto importante.
+  function place(k, left, right, level){
+    const {layers, ratio, focus} = media[k], space = right - left, scale = Math.max(1, space / (height * ratio));
+    takes[k].style.transform = `translateX(${left}px)`;
+    takes[k].style.zIndex = level;
+    const move = `translate(${(space - height * ratio * scale) * focus}px, ${(height - height * scale) / 2}px) scale(${scale})`;
+    for(const layer of layers) layer.style.transform = move;
+  }
+
   // Disegna il nastro alla posizione p: a sinistra il lavoro in onda, al centro il prossimo, a destra quello dopo.
   function draw(p){
-    const rest = parseFloat(getComputedStyle(cut).getPropertyValue('--rest')) / 100;
-    const i = Math.floor(p), f = p - i, first = rest * (1 - f), second = 1 - (1 - rest) * f;
-    const places = new Map([[wrap(i), [0, first]], [wrap(i + 1), [first, second]], [wrap(i + 2), [second, 1]]]);
+    const i = Math.floor(p), f = p - i, first = width * rest * (1 - f), second = width * (1 - (1 - rest) * f);
+    const places = new Map([[wrap(i), [0, first, 1]], [wrap(i + 1), [first, second, 2]], [wrap(i + 2), [second, width, 3]]]);
     takes.forEach((take, k) => {
-      const place = places.get(k), seen = place && place[1] - place[0] > .0005;
+      const spot = places.get(k), seen = spot && spot[1] - spot[0] > .5;
       take.hidden = !seen;
-      if(seen){take.style.left = `${place[0] * 100}%`; take.style.width = `${(place[1] - place[0]) * 100}%`;}
+      if(seen) place(k, ...spot);
     });
-    blades[0].style.left = `${first * 100}%`;
+    blades[0].style.transform = `translateX(${first}px)`;
     blades[0].style.opacity = Math.min(1, (1 - f) * 12);
-    blades[1].style.left = `${second * 100}%`;
+    blades[1].style.transform = `translateX(${second}px)`;
     blades[1].style.opacity = Math.min(1, f * 12);
 
     const now = new Set(f > .001 ? [wrap(i), wrap(i + 1)] : [wrap(i)]);
@@ -77,7 +92,7 @@ if(cut){
   const position = t => {const i = indexAt(t), out = starts[i] + lengths[i] - TAKE; return i + (t > out ? ease((t - out) / TAKE) : 0);};
   const pad = n => String(n).padStart(2, '0');
   function drawClock(){
-    head.style.transform = `translateX(${clock / total * timeline.clientWidth}px)`;
+    head.style.transform = `translateX(${clock / total * track}px)`;
     const f = Math.floor(clock / 40), s = Math.floor(f / 25);
     time.textContent = `00:${pad(Math.floor(s / 60))}:${pad(s % 60)}:${pad(f % 25)}`;
   }
@@ -168,12 +183,12 @@ if(cut){
   timeline.addEventListener('pointercancel', endScrub);
   timeline.addEventListener('dragstart', event => event.preventDefault());
   timeline.addEventListener('click', event => {
-    if(event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // Con Invio il collegamento apre la pagina del lavoro; con il mouse o il dito si sceglie l'istante.
+    if(event.ctrlKey || event.metaKey || event.shiftKey || !event.detail) return;
     event.preventDefault();
-    if(scrub?.moved) return;
-    const i = clips.indexOf(event.target.closest('a'));
-    if(event.detail && event.clientX) seek(event); else if(i >= 0){clock = starts[i]; glide = null; drawn = null; render(i); drawClock();}
+    if(!scrub?.moved) seek(event);
   });
+  timeline.addEventListener('focusin', event => {const i = clips.indexOf(event.target); if(i >= 0 && i !== shown && event.target.matches(':focus-visible')) goTo(i);});
 
   pause.hidden = still;
   pause.addEventListener('click', () => setRunning(!running));
@@ -190,9 +205,9 @@ if(cut){
     visible = entry.isIntersecting;
     for(const k of live){const video = videoOf(k); if(video && running && !still) visible ? video.play().catch(() => {}) : video.pause();}
   }).observe(frame);
-  addEventListener('resize', () => {drawn = null; render(position(clock)); drawClock();});
+  new ResizeObserver(() => {if(!width) return; measure(); drawn = null; render(position(clock)); drawClock();}).observe(frame);
 
   // Le clip partono a pagina caricata: prima vengono testo e immagini.
-  const begin = () => {last = performance.now(); live = new Set(); drawn = null; render(position(clock)); drawClock(); requestAnimationFrame(loop);};
+  const begin = () => {last = performance.now(); live = new Set(); drawn = null; measure(); media.forEach(({layers, ratio}) => layers.forEach(layer => {layer.style.aspectRatio = ratio;})); frame.classList.add('is-ready'); render(position(clock)); drawClock(); requestAnimationFrame(loop);};
   if(document.readyState === 'complete') begin(); else addEventListener('load', begin, {once: true});
 }

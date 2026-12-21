@@ -61,8 +61,10 @@ if(letter){
     // Il testo si legge dalla pagina, con le risposte al posto dei campi; quelli vuoti spariscono insieme alla loro frase.
     const {nome, lavoro, quantita, quando, messaggio} = Object.fromEntries([...new FormData(letter)].map(([name, value]) => [name, String(value).trim()]));
     const [hello, need, from] = [...letter.querySelector('.letter-text').childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent.trim()).filter(Boolean);
+    // Senza nome la frase continua dopo la virgola: "Ciao Andrea, mi serve…".
     const greeting = nome ? `${hello} ${nome}.` : `${hello.split(',')[0]},`;
-    return [greeting, `${need} ${lavoro}${quantita ? `, ${quantita}` : ''}.`, quando && `${from} ${quando}.`].filter(Boolean).join(' ') + (messaggio ? `\n\n${messaggio}` : '');
+    const ask = nome ? need : need.replace(/^\p{Lu}(?=\p{Ll})/u, letter => letter.toLowerCase());
+    return [greeting, `${ask} ${lavoro}${quantita ? `, ${quantita}` : ''}.`, quando && `${from} ${quando}.`].filter(Boolean).join(' ') + (messaggio ? `\n\n${messaggio}` : '');
   };
   letter.addEventListener('submit', event => {
     event.preventDefault();

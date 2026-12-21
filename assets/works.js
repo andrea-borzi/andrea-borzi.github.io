@@ -8,6 +8,7 @@ function filter(id, write){
   buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === id)));
   sections.forEach(section => {section.hidden = Boolean(id) && section.dataset.group !== id;});
   document.body.classList.toggle('is-filtered', Boolean(id));
+  document.dispatchEvent(new Event('filtered'));
   if(!write) return;
   const url = new URL(location);
   if(id) url.searchParams.set('filtro', id); else url.searchParams.delete('filtro');
@@ -33,7 +34,9 @@ if(monitor && index && mouse){
     current = link;
     link.dataset.on = '';
     index.classList.add('has-current');
-    monitor.classList.add('is-on');
+    show(link);
+  }
+  function show(link){
     still.src = link.dataset.cover;
     text.textContent = link.dataset.tText;
     film.style.backgroundImage = link.dataset.film ? `url("${link.dataset.film}")` : '';
@@ -63,6 +66,10 @@ if(monitor && index && mouse){
   });
   index.addEventListener('pointerleave', () => {if(current){rest(current); current.removeAttribute('data-on'); current = null; index.classList.remove('has-current');}});
   index.addEventListener('focusin', event => {const link = event.target.closest('a[data-cover]'); if(link?.matches(':focus-visible')) open(link);});
+  // Da fermo il monitor mostra il primo lavoro dell'elenco.
+  const first = () => {if(!current) show(sections.find(section => !section.hidden).querySelector('a[data-seconds], a[data-film]') ?? sections.find(section => !section.hidden).querySelector('a[data-cover]'));};
+  document.addEventListener('filtered', first);
+  first();
   // I fogli dei fotogrammi si scaricano in anticipo per le righe visibili.
   const ahead = new IntersectionObserver(entries => entries.forEach(({isIntersecting, target}) => {
     if(!isIntersecting) return;

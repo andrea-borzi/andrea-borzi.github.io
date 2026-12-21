@@ -19,7 +19,7 @@ export function openingHTML({reel, projects}){
   const strip = items.map(({work, file, ms}) => `<li style="flex-grow:${ms}"><a href="${page(work)}">${picture(file, {sizes: '12vw', alt: work.title})}</a></li>`).join('');
   const [first, second] = items;
   return `<div class="cut-frame" aria-hidden="true">${takes}<span class="cut-head">${head}</span><span class="cut-head">${head}</span></div>
-<div class="cut-caption"><p class="cut-now"><a id="cut-title" href="${page(first.work)}" translate="no">${e(first.work.title)}</a> <span id="cut-kind">${e(first.work.meta)}</span></p><div class="cut-side"><p class="cut-next" aria-hidden="true">Poi <button type="button" id="cut-next" tabindex="-1" translate="no">${e(second.work.title)}</button></p><p class="cut-time" id="cut-time" aria-hidden="true">00:00:00:00</p><button class="cut-pause" id="cut-pause" type="button" aria-keyshortcuts="K" data-t-play="Riprendi" data-t-pause="Ferma" hidden>Ferma</button></div></div>
+<div class="cut-caption"><div class="cut-on"><p class="cut-now"><a id="cut-title" href="${page(first.work)}" translate="no">${e(first.work.title)}</a> <span id="cut-kind">${e(first.work.meta)}</span></p><p class="cut-time" id="cut-time" aria-hidden="true">00:00:00:00</p><button class="cut-pause" id="cut-pause" type="button" aria-keyshortcuts="K" data-t-play="Riprendi" data-t-pause="Ferma" hidden>Ferma</button></div><p class="cut-next" aria-hidden="true">Poi <button type="button" id="cut-next" tabindex="-1" translate="no">${e(second.work.title)}</button></p></div>
 <div class="wrap"><div class="timeline" id="timeline"><ol aria-label="Lavori nell’apertura">${strip}</ol>${head}</div></div>`;
 }
 
@@ -53,7 +53,7 @@ const thumb = id => [`img/youtube/thumbs/${id}.jpg`, `img/youtube/${id}.jpg`].fi
 // Un video di un canale: si apre nella finestra del sito, con titolo e visualizzazioni.
 export function videoLink(video, {root = '', views, sizes = '320px', content = ''} = {}){
   const file = existsSync(`img/youtube/${video.id}.jpg`) ? `img/youtube/${video.id}.jpg` : thumb(video.id);
-  return `<a href="${watch(video.id)}" target="_blank" rel="noopener" data-video="${e(video.id)}" data-title="${e(video.title)}"${views ? ` data-views="${number(views)}"` : ''}>${file ? picture(file, {root, sizes, alt: video.title, attrs: 'translate="no"'}) : `<span class="no-thumb" translate="no">${e(video.title)}</span>`}${content}</a>`;
+  return `<a href="${watch(video.id)}" target="_blank" rel="noopener" data-video="${e(video.id)}" data-title="${e(video.title)}"${views ? ` data-views="${number(views)}"` : ''}>${file ? picture(file, {root, sizes, alt: content ? '' : video.title, attrs: 'translate="no"'}) : `<span class="no-thumb" translate="no">${e(video.title)}</span>`}${content}</a>`;
 }
 
 export function channelsHTML({channels, archives, views}){
@@ -62,7 +62,7 @@ export function channelsHTML({channels, archives, views}){
   const [main, ...twins] = channels, videos = archives[main.slug];
   const best = videos.reduce((top, v) => views.of(v) > views.of(top) ? v : top, videos[0]);
   const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
-  const stats = (list, top) => `<dl class="stats">${stat('Video', number(list.length))}${stat('Views', number(views.sum(list)))}${stat('Il più visto', number(views.of(top)))}</dl>`;
+  const stats = (list, top) => `<dl class="stats">${stat('Video montati', number(list.length))}${stat('Views', number(views.sum(list)))}${stat('Il più visto', number(views.of(top)))}</dl>`;
   const top = list => list.reduce((a, b) => views.of(b) > views.of(a) ? b : a, list[0]);
   return `<div class="wrap channels-total"><p class="total" data-fit-number style="${fitStyle(number(total), 0)}">${number(total)}</p><p class="total-note">views sugli ${all.length} video che ho montato per questi canali${first ? ` ${since('dal', first)}` : ''}. ${views.updated ? `Dati di YouTube, aggiornati ${since('al', views.updated)}.` : ''}</p></div>
 <article class="channel channel--main"><div class="wrap channel-head"><h3><a href="${page(main)}" translate="no">${e(main.title)}</a></h3><p>${e(main.description)}</p>${stats(videos, best)}</div>

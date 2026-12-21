@@ -34,12 +34,13 @@ if(gallery && box){
   const load = i => Object.assign(new Image(), {src: links[(i + links.length) % links.length].href});
   const show = (i, direction = 0) => {
     at = (i + links.length) % links.length;
-    const image = load(at);
+    const image = load(at), photo = document.createElement('div');
     image.alt = links[at].querySelector('img').alt || links[at].getAttribute('aria-label');
-    if(direction) image.className = direction > 0 ? 'from-right' : 'from-left';
-    view.replaceChildren(...[...view.children].slice(-1), image);
-    const clean = () => {while(view.firstChild && view.firstChild !== image) view.firstChild.remove();};
-    if(direction && !calm) image.addEventListener('animationend', clean, {once: true}); else clean();
+    photo.className = `photo ${{1: 'from-right', '-1': 'from-left'}[direction] ?? ''}`;
+    photo.append(image);
+    view.replaceChildren(...[...view.children].slice(-1), photo);
+    const clean = () => {while(view.firstChild && view.firstChild !== photo) view.firstChild.remove();};
+    if(direction && !calm) photo.addEventListener('animationend', clean, {once: true}); else clean();
     name.textContent = gallery.dataset.title;
     count.textContent = links.length > 1 ? `${at + 1} ${count.dataset.tOf} ${links.length}` : '';
     if(links.length > 1){load(at + 1); load(at - 1);}

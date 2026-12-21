@@ -36,9 +36,9 @@ ${player}`;
 }
 
 // Finestra unica per i video: canali e showreel si guardano qui, uno dopo l'altro.
-const player = `<dialog class="screen" id="player" aria-labelledby="player-title"><div class="screen-stage" id="player-stage"></div><div class="screen-bar"><p class="screen-title" id="player-title" translate="no"></p><p class="screen-count" id="player-count" data-t-of="di"></p><button type="button" data-step="-1">Precedente</button><button type="button" data-step="1">Successivo</button><a id="player-link" target="_blank" rel="noopener">Apri su YouTube</a><button type="button" data-close>Chiudi</button></div></dialog>`;
+const player = `<dialog class="screen" id="player" aria-labelledby="player-title"><div class="screen-stage" id="player-stage"></div><div class="screen-bar"><p class="screen-title" id="player-title" tabindex="-1" autofocus translate="no"></p><p class="screen-count" id="player-count" data-t-of="di"></p><button type="button" data-step="-1">Precedente</button><button type="button" data-step="1">Successivo</button><a id="player-link" target="_blank" rel="noopener">Apri su YouTube</a><button type="button" data-close>Chiudi</button></div></dialog>`;
 
-export const lightbox = `<dialog class="screen screen--photo" id="lightbox" aria-labelledby="lightbox-title"><div class="screen-stage" id="lightbox-stage"></div><div class="screen-bar"><p class="screen-title" id="lightbox-title" translate="no"></p><p class="screen-count" id="lightbox-count" data-t-of="di"></p><button type="button" data-step="-1">Precedente</button><button type="button" data-step="1">Successiva</button><button type="button" data-close>Chiudi</button></div></dialog>`;
+export const lightbox = `<dialog class="screen screen--photo" id="lightbox" aria-labelledby="lightbox-title"><div class="screen-stage" id="lightbox-stage"></div><div class="screen-bar"><p class="screen-title" id="lightbox-title" tabindex="-1" autofocus translate="no"></p><p class="screen-count" id="lightbox-count" data-t-of="di"></p><button type="button" data-step="-1">Precedente</button><button type="button" data-step="1">Successiva</button><button type="button" data-close>Chiudi</button></div></dialog>`;
 
 // Immagine con versioni leggere. sizes: quanto è larga a schermo. first: subito, senza attesa.
 export function picture(file, {root = '', alt = '', sizes = '100vw', first = false, attrs = ''} = {}){
@@ -89,7 +89,7 @@ export function document({title, description, page, image = 'og-image.jpg', imag
 <link rel="icon" href="${root}favicon.ico" sizes="32x32"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
 <link rel="preload" href="${root}assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${root}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/fonts.css"><link rel="stylesheet" href="${root}assets/site.css">
-${['site', ...scripts].map(name => `<script src="${root}assets/${name}.js" type="module"></script>`).join('')}
+<script src="${root}assets/site.js" type="module" blocking="render"></script>${scripts.map(name => `<script src="${root}assets/${name}.js" type="module"></script>`).join('')}
 <link rel="alternate" hreflang="it" href="${url}"><link rel="alternate" hreflang="en" href="${site.url}en/${path}"><link rel="alternate" hreflang="x-default" href="${url}">
 ${speculation}
 </head><body${bodyClass ? ` class="${bodyClass}"` : ''} id="top">

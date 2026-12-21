@@ -7,12 +7,13 @@ root.classList.add('js');
 
 // Finestre a tutto schermo: chiusura dal pulsante o con Esc, la pagina sotto resta ferma.
 export function openDialog(dialog){
-  if(!dialog.open) dialog.showModal();
+  if(dialog.open) return;
+  document.body.style.paddingRight = `${innerWidth - root.clientWidth}px`;
   root.style.overflow = 'hidden';
-  root.style.scrollbarGutter = 'stable';
+  dialog.showModal();
 }
 for(const dialog of document.querySelectorAll('dialog')){
-  dialog.addEventListener('close', () => {root.style.overflow = root.style.scrollbarGutter = '';});
+  dialog.addEventListener('close', () => {root.style.overflow = document.body.style.paddingRight = '';});
   dialog.addEventListener('click', event => {if(event.target.closest('[data-close]')) dialog.close();});
 }
 
@@ -112,7 +113,9 @@ export async function copy(button, text){
 document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => copy(button, button.dataset.copy).catch(() => {})));
 
 // Le immagini grandi si scoprono con un taglio, la testina davanti. Prima si caricano: la lama non passa mai sul vuoto.
-if(!calm && 'IntersectionObserver' in window){
+// Tornando indietro la pagina si ritrova com'era, senza rifare i tagli.
+const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+if(!calm && !returning && 'IntersectionObserver' in window){
   const ready = element => Promise.race([
     Promise.all([...element.querySelectorAll('img')].map(image => image.decode().catch(() => {}))),
     new Promise(resolve => setTimeout(resolve, 1500))
@@ -140,17 +143,14 @@ if(!calm && 'IntersectionObserver' in window){
 // Da un elenco alla pagina del lavoro (e ritorno) la copertina si allarga e diventa il palco.
 const pathOf = url => new URL(url, location).pathname;
 const coverOf = url => [...document.querySelectorAll('main a[href$=".html"]')].filter(link => pathOf(link.href) === pathOf(url)).map(link => link.querySelector('img') ?? link.closest('.work')?.querySelector('.work-media')).find(element => {const box = element?.getBoundingClientRect(); return box && box.bottom > 0 && box.top < innerHeight;});
-addEventListener('pageswap', event => {
-  if(!event.viewTransition || !event.activation?.entry?.url || document.querySelector('#stage')) return;
-  const element = coverOf(event.activation.entry.url);
-  if(element) element.style.viewTransitionName = 'cover';
-});
+let cover = null;
+const nameCover = element => {if(cover) cover.style.viewTransitionName = ''; cover = element ?? null; if(cover) cover.style.viewTransitionName = 'cover';};
+addEventListener('pageswap', event => {if(event.viewTransition && event.activation?.entry?.url && !document.querySelector('#stage')) nameCover(coverOf(event.activation.entry.url));});
 addEventListener('pagereveal', event => {
+  nameCover(null);
   if(!event.viewTransition || document.querySelector('#stage') || !window.navigation?.activation?.from?.url) return;
-  const element = coverOf(navigation.activation.from.url);
-  if(!element) return;
-  element.style.viewTransitionName = 'cover';
-  event.viewTransition.finished.finally(() => {element.style.viewTransitionName = '';});
+  nameCover(coverOf(navigation.activation.from.url));
+  event.viewTransition.finished.finally(() => nameCover(null));
 });
 
 // Nel piè di pagina la testina segue il puntatore e taglia il nome in due.

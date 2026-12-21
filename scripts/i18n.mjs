@@ -32,6 +32,7 @@ export const translations = {
 'Montaggio video per canali YouTube e brand, motion graphics, 3D e siti web.': 'Video editing for YouTube channels and brands, motion graphics, 3D and websites.',
 'Video editor e motion designer': 'Video editor and motion designer',
 'Montaggio video': 'Video editing',
+'Video montati': 'Videos edited',
 'Sviluppo web': 'Web development',
 'Video che si guardano': 'Videos people watch',
 'fino alla fine': 'to the end',

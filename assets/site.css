@@ -155,7 +155,7 @@ button { cursor: pointer; }
 .take.is-live video { opacity: 1; }
 .cut-head { position: absolute; top: 0; bottom: 0; left: var(--rest); font-size: 5rem; pointer-events: none; }
 .cut-head + .cut-head { left: 100%; opacity: 0; }
-.is-ready .take, .is-ready .take:nth-child(2) { left: 0; width: 100%; will-change: transform; }
+.is-ready .take, .is-ready .take:nth-child(2) { left: 0; width: 100%; background: var(--surface); will-change: transform; }
 .is-ready .take :is(img, video) { inset: 0 auto auto 0; width: auto; max-width: none; height: 100%; transform-origin: 0 0; }
 .is-ready .cut-head, .is-ready .cut-head + .cut-head { left: 0; z-index: 4; will-change: transform; }
 .cut-head .head { position: absolute; top: .15em; bottom: 0; left: -.0425em; height: auto; }

@@ -20,6 +20,11 @@ if(cut){
   let live = new Set();
 
   const videoOf = i => takes[wrap(i)].querySelector('video');
+  // Le clip vanno insieme alla timeline: ferme in pausa, fuori dallo schermo e in una scheda in secondo piano.
+  const moving = () => running && visible && !document.hidden;
+  function sync(){
+    if(!still) for(const k of live){const video = videoOf(k); if(video) moving() ? video.play().catch(() => {}) : video.pause();}
+  }
   function prepare(i){
     const video = videoOf(i);
     takes[wrap(i)].querySelector('img').loading = 'eager';
@@ -30,7 +35,7 @@ if(cut){
     if(!video || still) return;
     prepare(i);
     if(video.currentTime > .1) video.currentTime = 0;
-    if(running) video.play().catch(() => {});
+    if(moving()) video.play().catch(() => {});
   }
   function stop(i){
     takes[wrap(i)].classList.remove('is-live');
@@ -109,7 +114,7 @@ if(cut){
       const t = Math.min(1, (now - glide.start) / glide.time);
       render(glide.from + (glide.to - glide.from) * ease(t));
       if(t === 1){clock = starts[wrap(glide.to)]; glide = null; drawn = null; drawClock();}
-    } else if(running && !grab && visible && !document.hidden){
+    } else if(moving() && !grab){
       // Con il focus dentro l'apertura il nastro non avanza da solo, così il collegamento non cambia sotto le dita.
       const limit = held ? starts[indexAt(clock)] + lengths[indexAt(clock)] - TAKE - 1 : Infinity;
       clock = Math.min(clock + delta, Math.max(limit, clock)) % total;
@@ -126,7 +131,7 @@ if(cut){
   function setRunning(on){
     running = on;
     pause.textContent = on ? pause.dataset.tPause : pause.dataset.tPlay;
-    for(const k of live){const video = videoOf(k); if(video && !still) on ? video.play().catch(() => {}) : video.pause();}
+    sync();
   }
 
   // Trascinare la testina, o il nastro, porta al lavoro prima o dopo. Un clic apre il lavoro in onda o fa entrare il prossimo.
@@ -207,10 +212,8 @@ if(cut){
   // Uscendo dalla pagina la clip in onda si allarga nella pagina del lavoro: parte dallo spazio che occupa davvero.
   addEventListener('pageswap', () => takes.forEach((take, k) => {take.style.width = `${spaces[k]}px`;}));
   addEventListener('pageshow', () => takes.forEach(take => {take.style.width = '';}));
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    for(const k of live){const video = videoOf(k); if(video && running && !still) visible ? video.play().catch(() => {}) : video.pause();}
-  }).observe(frame);
+  new IntersectionObserver(([entry]) => {visible = entry.isIntersecting; sync();}).observe(frame);
+  document.addEventListener('visibilitychange', sync);
   new ResizeObserver(() => {if(!width) return; measure(); drawn = null; render(position(clock)); drawClock();}).observe(frame);
 
   // Le clip partono a pagina caricata: prima vengono testo e immagini.

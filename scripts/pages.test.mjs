@@ -7,6 +7,7 @@ import {toEnglish} from './localize.mjs';
 import {since, firstSentence, clock} from './page.mjs';
 import {photoRows} from './project-page.mjs';
 import {joinShortWords} from './typography.mjs';
+import {versionPage, versionScript} from './version.mjs';
 
 test('la larghezza dei titoli segue il testo', () => {
   const short = fit('Zodiac'), long = fit('Zodiac Zodiac');
@@ -57,6 +58,7 @@ test('le pagine inglesi puntano ai file giusti e alla pagina italiana', () => {
 test('prima frase e durata', () => {
   assert.equal(firstSentence('Spot di 11 secondi. Montato in Resolve.'), 'Spot di 11 secondi.');
   assert.equal(firstSentence('Fatto con Kling 2.6 e altro'), 'Fatto con Kling 2.6 e altro');
+  assert.equal(firstSentence('Video per il canale Mr. Italy: dieci città. Voce e montaggio.'), 'Video per il canale Mr. Italy: dieci città.');
   assert.equal(clock(74.7), '1:15');
   assert.equal(clock(3723), '1:02:03');
 });
@@ -65,4 +67,9 @@ test('le parole di una lettera restano con la successiva, tranne in codice, tito
   assert.equal(joinShortWords('<p>testi e color, i brand è a posto</p>'), `<p>testi e${nb}color, i${nb}brand è${nb}a${nb}posto</p>`);
   assert.equal(joinShortWords('<p>una casa <b>e</b> un video</p>'), '<p>una casa <b>e</b> un video</p>');
   for(const kept of ['<title>A e B</title>', '<script>a = b + c</script>', '<form><label>Ciao e a presto</label></form>', '<a data-title="A e B">Serie C</a>']) assert.equal(joinShortWords(kept), kept);
+});
+test('stile e script hanno la versione nell\'indirizzo, con un solo indirizzo per file', () => {
+  const page = '<link rel="preload" href="../assets/fonts/geist.woff2"><link rel="stylesheet" href="../assets/site.css"><script src="/assets/home.js" type="module"></script><a href="projects/">Lavori</a>';
+  assert.equal(versionPage(page, 'abc'), '<link rel="preload" href="../assets/fonts/geist.woff2"><link rel="stylesheet" href="../assets/site.css?v=abc"><script src="/assets/home.js?v=abc" type="module"></script><a href="projects/">Lavori</a>');
+  assert.equal(versionScript("import {calm} from './site.js';\nimport './compare.js';\nconst a = './site.js';", 'abc'), "import {calm} from './site.js?v=abc';\nimport './compare.js?v=abc';\nconst a = './site.js';");
 });

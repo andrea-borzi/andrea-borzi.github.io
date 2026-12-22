@@ -21,6 +21,8 @@ node scripts/serve.mjs          # http://127.0.0.1:4173, finché resta aperto
 - `scripts/i18n.mjs`: le traduzioni inglesi. La build elenca i testi che ne sono privi.
 - `scripts/privacy-content.mjs`: l'informativa nelle due lingue. Aggiornare anche la data.
 
+Nella cartella `_site` la build aggiunge a stile e script una versione (`site.css?v=3f9a1c2b`), così dopo una pubblicazione nessun browser usa lo stile vecchio con le pagine nuove.
+
 Generati, da non modificare a mano: `projects/`, `en/`, `privacy.html`, `404.html`, `sitemap.xml`, `data/channels/`, `data/videos.json`, `data/youtube-stats.json`, `img/youtube/`.
 
 ### Campi di un lavoro in `data/portfolio.json`

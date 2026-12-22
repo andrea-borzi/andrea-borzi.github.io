@@ -64,16 +64,17 @@ export function totalHTML({channels, archives, views}){
 
 export function channelsHTML({channels, archives, views}){
   const [main, ...twins] = channels, videos = archives[main.slug];
-  const top = list => list.reduce((a, b) => views.of(b) > views.of(a) ? b : a, list[0]), best = top(videos);
+  const onHome = channel => archives[channel.slug].filter(v => !channel.notOnHome.includes(v.id)), wall = onHome(main);
+  const top = list => list.reduce((a, b) => views.of(b) > views.of(a) ? b : a, list[0]), best = top(wall);
   const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
   const stats = list => `<dl class="stats">${stat('Video montati', number(list.length))}${stat('Views', number(views.sum(list)))}${stat('Il più visto', number(views.of(top(list))))}</dl>`;
   // L'ultima casella del muro riempie la riga: il telefono mostra 23 video su cinque colonne, il computer tutti su dieci.
-  const last = `--from:${videos.length % 10 + 1};--from-small:${Math.min(23, videos.length) % 5 + 1}`;
+  const last = `--from:${wall.length % 10 + 1};--from-small:${Math.min(23, wall.length) % 5 + 1}`;
   return `<article class="channel channel--main"><div class="wrap channel-head"><h3><a href="${page(main)}" translate="no">${e(main.title)}</a></h3><p>${e(main.description)}</p>${stats(videos)}</div>
-<a class="skip-wall" href="#canali-gemelli">Salta i ${videos.length} video</a>
-<ul class="wall" id="wall" data-playlist>${videos.map(v => `<li>${videoLink(v, {views: views.of(v), sizes: '(max-width:760px) 20vw, 10vw'})}</li>`).join('')}<li class="wall-all" style="${last}"><a href="${page(main)}">Tutti i video</a></li></ul>
+<a class="skip-wall" href="#canali-gemelli">Salta i ${wall.length} video</a>
+<ul class="wall" id="wall" data-playlist>${wall.map(v => `<li>${videoLink(v, {views: views.of(v), sizes: '(max-width:760px) 20vw, 10vw'})}</li>`).join('')}<li class="wall-all" style="${last}"><a href="${page(main)}">Tutti i video</a></li></ul>
 <p class="wrap wall-line" id="wall-line" aria-hidden="true"><span translate="no">${e(best.title)}</span> <span>${number(views.of(best))} views</span></p></article>
-<div class="twins" id="canali-gemelli">${twins.map(channel => {const list = archives[channel.slug]; return `<article class="channel"><h3><a href="${page(channel)}" translate="no">${e(channel.title)}</a></h3><p>${e(channel.topic)}</p>${stats(list)}<ul class="twin-videos" data-playlist>${list.filter(v => !channel.notOnHome.includes(v.id)).slice(0, 4).map(v => `<li>${videoLink(v, {views: views.of(v), sizes: '(max-width:760px) 46vw, 24vw'})}</li>`).join('')}</ul><p class="channel-all"><a href="${page(channel)}">Tutti i ${list.length} video</a></p></article>`;}).join('')}${head}</div>`;
+<div class="twins" id="canali-gemelli">${twins.map(channel => {const list = archives[channel.slug]; return `<article class="channel"><h3><a href="${page(channel)}" translate="no">${e(channel.title)}</a></h3><p>${e(channel.topic)}</p>${stats(list)}<ul class="twin-videos" data-playlist>${onHome(channel).slice(0, 4).map(v => `<li>${videoLink(v, {views: views.of(v), sizes: '(max-width:760px) 46vw, 24vw'})}</li>`).join('')}</ul><p class="channel-all"><a href="${page(channel)}">Tutti i ${list.length} video</a></p></article>`;}).join('')}${head}</div>`;
 }
 
 // Esempi accanto a ogni servizio: i lavori elencati in index.html, alti uguali e larghi secondo il loro formato.

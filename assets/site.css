@@ -559,6 +559,7 @@ h1 { font-size: var(--h1); line-height: .88; }
 .screen-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; min-height: 4rem; padding: .5rem var(--pad); }
 .screen-title { flex: 1 1 14rem; font-weight: 600; line-height: 1.3; outline: none; }
 .screen-count { color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.screen-count:empty { display: none; }
 .screen-bar :is(button, a) { min-height: 3rem; padding: .75rem 0; border: 0; background: none; font-weight: 500; text-decoration: none; }
 .screen-bar [data-close] { padding-inline: 1.25rem; background: var(--red); color: var(--graphite); font-weight: 600; }
 @media (hover: hover) { .screen-bar :is(button, a):not([data-close]):hover { text-decoration: underline; text-underline-offset: .2em; } .screen-bar [data-close]:hover { background: var(--bone); } }
@@ -591,7 +592,14 @@ h1 { font-size: var(--h1); line-height: .88; }
   .around-text { max-width: none; width: 100%; min-height: 6.25rem; align-content: start; }
   .around-text strong { font-size: 1.5rem; }
   .screen-title { flex-basis: 100%; padding-top: .5rem; }
-  .screen-bar [data-close] { margin-left: auto; }
+  .screen-bar { column-gap: .75rem; }
+  .screen:not(.screen--photo) .screen-count { flex: 1 0 8rem; }
+  .screen-bar [data-close] { margin-left: auto; padding-inline: 1rem; }
+}
+@media (max-width: 23.5rem) {
+  .screen-bar { column-gap: .5rem; }
+  .screen:not(.screen--photo) .screen-count { flex-basis: 5rem; }
+  .screen-bar [data-close] { padding-inline: .75rem; }
 }
 
 /* Movimento: tutto nasce dalla testina che taglia. --at è il punto in cui si trova: immagine e lama leggono lo stesso

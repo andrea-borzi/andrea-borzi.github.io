@@ -3,7 +3,7 @@ import {readFile, writeFile, mkdir, cp, readdir, rm} from 'node:fs/promises';
 import {loadCatalog, readJSON} from './catalog-data.mjs';
 import {applyFit} from './fit.mjs';
 import {header, footer, picture, compare} from './page.mjs';
-import {openingHTML, featuredHTML, channelsHTML, examplesHTML} from './home.mjs';
+import {openingHTML, featuredHTML, totalHTML, channelsHTML, examplesHTML} from './home.mjs';
 import {projectPage} from './project-page.mjs';
 import {channelPage} from './channel-page.mjs';
 import {worksPage} from './works-page.mjs';
@@ -30,6 +30,7 @@ region('showreel', `<a class="button" href="https://www.youtube.com/watch?v=${ca
 region('apertura', openingHTML(catalog));
 region('tutti-i-lavori', `<a href="projects/">Tutti i ${projects.length} lavori</a>`);
 region('lavori-scelti', featuredHTML(catalog));
+region('totale', totalHTML({channels, archives, views}));
 region('canali', channelsHTML({channels, archives, views}));
 region('confronto-color', compare(projects.find(p => p.slug === 'color-grading').compare[0]));
 region('foto-etna', picture('img/sagata/28.webp', {alt: 'Catania con l’Etna sullo sfondo, fotografia di Andrea Borzì', sizes: '(max-width:900px) 100vw, 60vw'}));

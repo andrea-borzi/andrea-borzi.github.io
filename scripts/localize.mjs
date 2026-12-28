@@ -21,7 +21,7 @@ export function toEnglish(html, path, missing){
   const depth = '../'.repeat(path.split('/').length - 1), italian = `${depth}../${public_(path)}`;
   let page = movePaths(translateHTML(html, missing)).replace('<html lang="it">', '<html lang="en">').replace('content="it_IT"', 'content="en_GB"');
   page = page.replace(/<a class="language"[^>]*>[^<]*<\/a>/g, `<a class="language" data-language href="${italian}" hreflang="it" lang="it">Italiano</a>`);
-  page = page.replace(/((?:rel="canonical" href|property="og:url" content)=")https:\/\/andrea-borzi\.github\.io\//g, `$1${site.url}en/`).replace(/og-image\.jpg/g, 'og-image-en.jpg');
+  page = page.replace(new RegExp(`((?:rel="canonical" href|property="og:url" content)=")${site.url.replace(/[.\/]/g, '\\$&')}`, 'g'), `$1${site.url}en/`).replace(/og-image\.jpg/g, 'og-image-en.jpg');
   return applyFit(page);
 }
 

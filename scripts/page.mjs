@@ -3,7 +3,7 @@ import {existsSync} from 'node:fs';
 import {imageSize, srcset} from './images.mjs';
 
 export const site = {
-  url: 'https://andrea-borzi.github.io/',
+  url: 'https://andreaborzi.com/',
   email: 'borzi.andrea98@gmail.com',
   whatsapp: 'https://api.whatsapp.com/send/?phone=393461407638',
   youtube: 'https://www.youtube.com/@iAkyy',

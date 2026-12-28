@@ -4,7 +4,7 @@ import {fit, applyFit} from './fit.mjs';
 import {parseSize} from './images.mjs';
 import {translate, translateHTML} from './i18n.mjs';
 import {toEnglish} from './localize.mjs';
-import {since, firstSentence, clock} from './page.mjs';
+import {since, sui, firstSentence, clock} from './page.mjs';
 import {photoRows} from './project-page.mjs';
 import {joinShortWords} from './typography.mjs';
 import {versionPage, versionScript} from './version.mjs';
@@ -35,9 +35,12 @@ test('date con la preposizione giusta', () => {
   assert.match(since('al', '2026-04-11T12:00:00Z'), /^all’<time[^>]*>11 aprile/);
   assert.match(since('al', '2026-04-01T12:00:00Z'), /^al <time[^>]*>1° aprile/);
 });
+test('articolo giusto davanti al numero', () => {
+  assert.deepEqual([8, 11, 89, 90, 100, 118, 800].map(sui), ['sugli 8', 'sugli 11', 'sugli 89', 'sui 90', 'sui 100', 'sui 118', 'sugli 800']);
+});
 test('le date e i numeri generati si traducono', () => {
   const missing = new Set();
-  for(const text of ['21 dicembre 2026', '1° aprile 2027', 'Tutti i 46 lavori', 'views sugli 90 video che ho montato per questi canali dall’', '. Dati di YouTube, aggiornati all’', '2.123.144', 'Guarda da 1:24']) assert.notEqual(translate(text, missing), text);
+  for(const text of ['21 dicembre 2026', '1° aprile 2027', 'Tutti i 46 lavori', 'views sui 90 video che ho montato per questi canali dall’', 'views sugli 89 video che ho montato per questi canali dal', '. Dati di YouTube, aggiornati all’', '2.123.144', 'Guarda da 1:24']) assert.notEqual(translate(text, missing), text);
   assert.deepEqual([...missing], []);
 });
 test('i titoli delle opere restano in lingua originale, i testi nuovi vengono segnalati', () => {

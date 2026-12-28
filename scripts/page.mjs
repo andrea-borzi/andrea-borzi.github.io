@@ -69,6 +69,8 @@ export function since(preposition, value){
   const [day, ...rest] = longDate(value).split(' ');
   return `${preposition}${['8', '11'].includes(day) ? 'l’' : ' '}<time datetime="${new Date(value).toISOString().slice(0, 10)}">${day === '1' ? '1°' : day} ${rest.join(' ')}</time>`;
 }
+// "sui 90 video" ma "sugli 89", "sugli 11": dipende da come si legge il numero.
+export const sui = n => `${/^(8\d*|11|11\d{3})$/.test(n) ? 'sugli' : 'sui'} ${n}`;
 export const shortDate = value => new Intl.DateTimeFormat('it-IT', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Rome'}).format(new Date(value));
 
 // Confronto con la testina: a sinistra la prima immagine, a destra la seconda.

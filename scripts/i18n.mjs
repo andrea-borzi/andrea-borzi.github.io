@@ -269,7 +269,7 @@ const rules = [
   [/^([\d.]+) views$/, (_, n) => `${commas(n)} views`],
   [/^\d{1,3}(?:\.\d{3})+$/, commas],
   [/^(\d{1,2})°? ([a-z]{3,9}) (\d{4})$/, (all, day, name, year) => month(name) ? `${day} ${month(name)} ${year}` : all],
-  [/^views sugli (\d+) video che ho montato per questi canali dal(?:l’)?$/, (_, n) => `views across the ${n} videos I’ve edited for these channels since`],
+  [/^views (?:sui|sugli) (\d+) video che ho montato per questi canali dal(?:l’)?$/, (_, n) => `views across the ${n} videos I’ve edited for these channels since`],
   [/^\. Dati di YouTube, aggiornati al(?:l’)?$/, () => '. YouTube figures, updated on'],
   [/^(\d+) lavori: canali YouTube, spot, corti, montaggi, videogiochi, 3D, realtà aumentata e fotografia\.$/, (_, n) => `${n} projects: YouTube channels, commercials, short films, edits, video games, 3D, augmented reality and photography.`],
   [/^(.+), canale YouTube montato da Andrea Borzì$/, (_, title) => `${title}, a YouTube channel edited by Andrea Borzì`],

@@ -3,7 +3,7 @@
 import {existsSync} from 'node:fs';
 import {imageSize} from './images.mjs';
 import {fitStyle} from './fit.mjs';
-import {e, head, picture, clip, hasClip, cover, firstSentence, facts, compare, number, since} from './page.mjs';
+import {e, head, picture, clip, hasClip, cover, firstSentence, facts, compare, number, since, sui} from './page.mjs';
 
 const ratio = file => {const {width, height} = imageSize(file); return width / height;};
 const page = p => `projects/${p.slug}.html`;
@@ -59,7 +59,7 @@ export function videoLink(video, {root = '', views, sizes = '320px', content = '
 export function totalHTML({channels, archives, views}){
   const all = channels.flatMap(channel => archives[channel.slug]);
   const total = number(views.sum(all)), first = all.map(v => v.published).filter(Boolean).sort()[0];
-  return `<div class="wrap total-box"><p class="total" data-fit-number style="${fitStyle(total, 0)}">${total}</p><p class="total-note">views sugli ${all.length} video che ho montato per questi canali${first ? ` ${since('dal', first)}` : ''}. ${views.updated ? `Dati di YouTube, aggiornati ${since('al', views.updated)}.` : ''}</p></div>`;
+  return `<div class="wrap total-box"><p class="total" data-fit-number style="${fitStyle(total, 0)}">${total}</p><p class="total-note">views ${sui(all.length)} video che ho montato per questi canali${first ? ` ${since('dal', first)}` : ''}. ${views.updated ? `Dati di YouTube, aggiornati ${since('al', views.updated)}.` : ''}</p></div>`;
 }
 
 export function channelsHTML({channels, archives, views}){

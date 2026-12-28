@@ -192,6 +192,15 @@ button { cursor: pointer; }
   .timeline { height: 2.75rem; }
 }
 
+/* Per chi ha montato: a sinistra della testina la frase, a destra i nomi */
+.clients { display: flex; align-items: center; gap: 0 clamp(1.25rem, 2.4vw, 2.5rem); padding-block: clamp(1.25rem, 2.2vw, 2rem); background: var(--panel); }
+.clients p { flex: none; }
+.clients .head { top: .08em; font-size: 3rem; }
+.clients ul { display: flex; flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 0 1.75rem; font: 800 clamp(1.5rem, 2.35vw, 2.375rem)/1.1 var(--display); }
+.clients a { display: block; padding-block: .35em; text-decoration: none; }
+@media (hover: hover) { .clients a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .14em; } }
+@media (max-width: 64rem) { .clients { flex-wrap: wrap; } .clients p { flex-basis: 100%; } .clients .head { display: none; } .clients ul { justify-content: flex-start; } }
+
 /* Confronto con la testina: Oggi | 2000 anni fa, Prima | Dopo */
 .compare { position: relative; aspect-ratio: var(--ratio); overflow: hidden; background: var(--surface); --x: 50%; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

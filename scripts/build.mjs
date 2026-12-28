@@ -3,7 +3,7 @@ import {readFile, writeFile, mkdir, cp, readdir, rm} from 'node:fs/promises';
 import {loadCatalog, readJSON} from './catalog-data.mjs';
 import {applyFit} from './fit.mjs';
 import {header, footer, picture, compare} from './page.mjs';
-import {openingHTML, featuredHTML, totalHTML, channelsHTML, examplesHTML} from './home.mjs';
+import {openingHTML, clientsHTML, featuredHTML, totalHTML, channelsHTML, examplesHTML} from './home.mjs';
 import {projectPage} from './project-page.mjs';
 import {channelPage} from './channel-page.mjs';
 import {worksPage} from './works-page.mjs';
@@ -26,8 +26,9 @@ function region(name, content){
 }
 region('testata', header());
 region('piede', footer());
-region('showreel', `<a class="button" href="https://www.youtube.com/watch?v=${catalog.showreel}" target="_blank" rel="noopener" data-video="${catalog.showreel}" data-title="Showreel">Guarda lo showreel <span>${Math.round(catalog.showreelDuration)} secondi</span></a>`);
+region('showreel', `<a class="button" href="https://www.youtube.com/watch?v=${catalog.showreel}&t=${catalog.showreelFrom}s" target="_blank" rel="noopener" data-video="${catalog.showreel}" data-start="${catalog.showreelFrom}" data-end="${catalog.showreelTo}" data-title="Showreel">Guarda lo showreel <span>${Math.round(catalog.showreelTo - catalog.showreelFrom)} secondi</span></a>`);
 region('apertura', openingHTML(catalog));
+region('clienti', clientsHTML(catalog));
 region('tutti-i-lavori', `<a href="projects/">Tutti i ${projects.length} lavori</a>`);
 region('lavori-scelti', featuredHTML(catalog));
 region('totale', totalHTML({channels, archives, views}));

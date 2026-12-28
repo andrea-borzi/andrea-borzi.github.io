@@ -60,9 +60,9 @@ if(nav){
 }
 
 // Video di YouTube: parte solo dopo un clic, nel lettore senza cookie di profilazione.
-export function youtube(id, title, start = 0){
+export function youtube(id, title, start = 0, end = 0){
   const frame = document.createElement('iframe');
-  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0${start ? `&start=${Math.floor(start)}` : ''}`;
+  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0${start ? `&start=${Math.floor(start)}` : ''}${end ? `&end=${Math.ceil(end)}` : ''}`;
   frame.title = title;
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
@@ -76,8 +76,8 @@ if(player){
   let list = [], at = 0;
   const show = i => {
     at = (i + list.length) % list.length;
-    const {video, title: name} = list[at].dataset;
-    stage.replaceChildren(youtube(video, name));
+    const {video, title: name, start, end} = list[at].dataset;
+    stage.replaceChildren(youtube(video, name, start, end));
     title.textContent = name;
     count.textContent = list.length > 1 ? `${at + 1} ${count.dataset.tOf} ${list.length}` : '';
     external.href = `https://www.youtube.com/watch?v=${video}`;

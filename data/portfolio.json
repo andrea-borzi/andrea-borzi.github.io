@@ -1,6 +1,8 @@
 {
   "showreel": "JqXCmlVath0",
   "showreelDuration": 47.6,
+  "showreelFrom": 7,
+  "showreelTo": 38,
   "reel": [
     { "work": "ekklesia", "ms": 3650, "focus": 55 },
     { "work": "zodiac", "ms": 4700, "focus": 42 },
@@ -12,12 +14,20 @@
     { "work": "love-again", "ms": 4300, "focus": 53 },
     { "work": "neuromate", "ms": 5500, "focus": 50 }
   ],
+  "clients": [
+    { "name": "Tutto Motori", "work": "tutto-motori" },
+    { "name": "Mr. Beaver", "work": "mr-beaver" },
+    { "name": "Mr. Kangaroo", "work": "mr-kangaroo" },
+    { "name": "Urban Heroes", "work": "urban-heroes" },
+    { "name": "Mr. Italy", "work": "10-citta-italiane" },
+    { "name": "SAFIOS", "work": "educational" }
+  ],
   "projects": [
     {
       "title": "Ekklesia",
       "slug": "ekklesia",
+      "featured": 1,
       "disc": "systems",
-      "featured": true,
       "act": "video",
       "arg": "Z4kQzDodir4",
       "thumb": "img/copertine/ekklesia.webp",
@@ -46,8 +56,9 @@
     {
       "title": "Zodiac",
       "slug": "zodiac",
+      "featured": 2,
+      "home": "Titoli di testa animati con After Effects, Photoshop e Blender, montati e colorati in DaVinci Resolve.",
       "disc": "motion",
-      "featured": true,
       "act": "video",
       "arg": "nVuFhhDlVjc",
       "thumb": "img/copertine/zodiac.webp",
@@ -62,8 +73,8 @@
     {
       "title": "Urban Heroes",
       "slug": "urban-heroes",
+      "featured": 3,
       "disc": "motion",
-      "featured": true,
       "act": "shorts",
       "arg": "urbanheroes",
       "thumb": "img/copertine/urbanheroes.webp",
@@ -75,8 +86,9 @@
     {
       "title": "L’ultima delle borracce",
       "slug": "l-ultima-delle-borracce",
+      "featured": 6,
+      "home": "Cortometraggio girato tutto in Unreal Engine 5.4, con motion capture e volti MetaHuman.",
       "disc": "motion",
-      "featured": true,
       "act": "video",
       "arg": "jZCNAaDzrM0",
       "thumb": "img/youtube/jZCNAaDzrM0.jpg",
@@ -90,8 +102,8 @@
     {
       "title": "Spot Gangi AI",
       "slug": "spot-gangi-ai",
+      "featured": 5,
       "disc": "motion",
-      "featured": true,
       "act": "video",
       "arg": "z_NkV16GnfI",
       "thumb": "img/youtube/z_NkV16GnfI.jpg",
@@ -105,7 +117,6 @@
       "title": "Virtual Photography",
       "slug": "virtual-photography",
       "disc": "light",
-      "featured": true,
       "act": "photo",
       "arg": "virtual",
       "thumb": "img/copertine/virtual.webp",
@@ -142,6 +153,7 @@
     {
       "title": "10 Città Italiane",
       "slug": "10-citta-italiane",
+      "featured": 4,
       "disc": "motion",
       "act": "video",
       "arg": "sIhNfDjRb3Q",

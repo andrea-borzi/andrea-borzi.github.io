@@ -23,19 +23,30 @@ export function openingHTML({reel, projects}){
 <div class="wrap"><div class="timeline" id="timeline"><ol aria-label="Lavori nell’apertura">${strip}</ol>${head}</div></div>`;
 }
 
+// Per chi ha montato, subito sotto l'apertura: ogni nome porta al lavoro.
+export function clientsHTML({clients, projects}){
+  const names = clients.map(({name, work}) => {
+    const p = projects.find(item => item.slug === work);
+    if(!p) throw new Error(`Clienti: il lavoro "${work}" non esiste.`);
+    return `<li><a href="${page(p)}" translate="no">${e(name)}</a></li>`;
+  });
+  return `<p>Ho montato per</p>${head}<ul>${names.join('')}</ul>`;
+}
+
 // Una scheda: l'immagine resta nel suo formato (16:9, 2,4:1, 9:16) e il titolo porta alla pagina del lavoro.
 function workHTML(p, {file, shape = ratio(file), sizes, media, className = ''}){
-  return `<article class="work${className ? ' ' + className : ''}" style="--ratio:${shape.toFixed(4)}"><div class="work-media" data-wipe>${media ?? `${picture(file, {sizes})}${hasClip(p) ? clip(p.arg) : ''}`}</div><div class="work-text"><h3><a href="${page(p)}" translate="no">${e(p.title)}</a></h3><p>${e(firstSentence(p.description))}</p><p class="facts">${facts(p)}</p></div></article>`;
+  return `<article class="work${className ? ' ' + className : ''}" style="--ratio:${shape.toFixed(4)}"><div class="work-media" data-wipe>${media ?? `${picture(file, {sizes})}${hasClip(p) ? clip(p.arg) : ''}`}</div><div class="work-text"><h3><a href="${page(p)}" translate="no">${e(p.title)}</a></h3><p>${e(p.home ?? firstSentence(p.description))}</p><p class="facts">${facts({...p, kind: ''})}</p></div></article>`;
 }
 
 // Il primo lavoro a tutta larghezza, gli altri a coppie alte uguali, le serie fotografiche in una striscia.
+// Un formato panoramico rimasto senza coppia chiude a tutta larghezza.
 export function featuredHTML({projects, photos}){
-  const featured = projects.filter(p => p.featured && p.act !== 'channel');
+  const featured = projects.filter(p => p.featured && p.act !== 'channel').sort((a, b) => a.featured - b.featured);
   const [first, ...others] = featured, rows = [];
   const file = p => hasClip(p) ? `img/reel/${p.arg}.webp` : cover(p);
   rows.push(`<div class="works works--full">${workHTML(first, {file: first.compare?.[0].left ?? file(first), sizes: '100vw', media: first.compare && compare(first.compare[0])})}</div>`);
   let pair = [];
-  const flush = () => {if(pair.length) rows.push(`<div class="works">${pair.map(p => workHTML(p, {file: file(p), sizes: ratio(file(p)) < 1 ? '(max-width:760px) 46vw, 24vw' : '(max-width:760px) 100vw, 62vw', className: ratio(file(p)) < 1 ? 'work--tall' : ''})).join('')}</div>`); pair = [];};
+  const flush = () => {if(pair.length === 1 && ratio(file(pair[0])) > 2) rows.push(`<div class="works works--full">${workHTML(pair[0], {file: file(pair[0]), sizes: '100vw'})}</div>`); else if(pair.length) rows.push(`<div class="works">${pair.map(p => workHTML(p, {file: file(p), sizes: ratio(file(p)) < 1 ? '(max-width:760px) 46vw, 24vw' : '(max-width:760px) 100vw, 62vw', className: ratio(file(p)) < 1 ? 'work--tall' : ''})).join('')}</div>`); pair = [];};
   for(const p of others){
     if(p.act !== 'photo'){pair.push(p); if(pair.length === 2) flush(); continue;}
     flush();

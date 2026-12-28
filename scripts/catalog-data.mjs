@@ -88,5 +88,5 @@ export async function loadCatalog(){
     });
   }
 
-  return {showreel: portfolio.showreel, showreelDuration: portfolio.showreelDuration, reel: portfolio.reel, projects: [...channelProjects, ...listed, ...portfolio.projects], photos: portfolio.photos, instagram: portfolio.instagram, archives};
+  return {showreel: portfolio.showreel, showreelFrom: portfolio.showreelFrom ?? 0, showreelTo: portfolio.showreelTo ?? portfolio.showreelDuration, reel: portfolio.reel, clients: portfolio.clients, projects: [...channelProjects, ...listed, ...portfolio.projects], photos: portfolio.photos, instagram: portfolio.instagram, archives};
 }

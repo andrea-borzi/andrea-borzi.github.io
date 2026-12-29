@@ -3,7 +3,7 @@
 import {existsSync} from 'node:fs';
 import {imageSize} from './images.mjs';
 import {fitStyle} from './fit.mjs';
-import {e, head, picture, clip, hasClip, cover, firstSentence, facts, compare, number, since, sui} from './page.mjs';
+import {e, head, picture, clip, hasClip, cover, firstSentence, facts, compare, number, since, sui, tutti} from './page.mjs';
 
 const ratio = file => {const {width, height} = imageSize(file); return width / height;};
 const page = p => `projects/${p.slug}.html`;
@@ -85,7 +85,7 @@ export function channelsHTML({channels, archives, views}){
 <a class="skip-wall" href="#canali-gemelli">Salta i ${wall.length} video</a>
 <ul class="wall" id="wall" data-playlist>${wall.map(v => `<li>${videoLink(v, {views: views.of(v), sizes: '(max-width:760px) 20vw, 10vw'})}</li>`).join('')}<li class="wall-all" style="${last}"><a href="${page(main)}">Tutti i video</a></li></ul>
 <p class="wrap wall-line" id="wall-line" aria-hidden="true"><span translate="no">${e(best.title)}</span> <span>${number(views.of(best))} views</span></p></article>
-<div class="twins" id="canali-gemelli">${twins.map(channel => {const list = archives[channel.slug]; return `<article class="channel"><h3><a href="${page(channel)}" translate="no">${e(channel.title)}</a></h3><p>${e(channel.topic)}</p>${stats(list)}<ul class="twin-videos" data-playlist>${onHome(channel).slice(0, 4).map(v => `<li>${videoLink(v, {views: views.of(v), sizes: '(max-width:760px) 46vw, 24vw'})}</li>`).join('')}</ul><p class="channel-all"><a href="${page(channel)}">Tutti i ${list.length} video</a></p></article>`;}).join('')}${head}</div>`;
+<div class="twins" id="canali-gemelli">${twins.map(channel => {const list = archives[channel.slug]; return `<article class="channel"><h3><a href="${page(channel)}" translate="no">${e(channel.title)}</a></h3><p>${e(channel.topic)}</p>${stats(list)}<ul class="twin-videos" data-playlist>${onHome(channel).slice(0, 4).map(v => `<li>${videoLink(v, {views: views.of(v), sizes: '(max-width:760px) 46vw, 24vw'})}</li>`).join('')}</ul><p class="channel-all"><a href="${page(channel)}">${tutti(list.length)} video</a></p></article>`;}).join('')}${head}</div>`;
 }
 
 // Esempi accanto a ogni servizio: i lavori elencati in index.html, alti uguali e larghi secondo il loro formato.

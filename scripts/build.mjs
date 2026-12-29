@@ -2,7 +2,7 @@
 import {readFile, writeFile, mkdir, cp, readdir, rm} from 'node:fs/promises';
 import {loadCatalog, readJSON} from './catalog-data.mjs';
 import {applyFit} from './fit.mjs';
-import {header, footer, picture, compare} from './page.mjs';
+import {header, footer, picture, compare, tutti, profiles} from './page.mjs';
 import {openingHTML, clientsHTML, featuredHTML, totalHTML, channelsHTML, examplesHTML} from './home.mjs';
 import {projectPage} from './project-page.mjs';
 import {channelPage} from './channel-page.mjs';
@@ -29,13 +29,14 @@ region('piede', footer());
 region('showreel', `<a class="button" href="https://www.youtube.com/watch?v=${catalog.showreel}&t=${catalog.showreelFrom}s" target="_blank" rel="noopener" data-video="${catalog.showreel}" data-start="${catalog.showreelFrom}" data-end="${catalog.showreelTo}" data-title="Showreel">Guarda lo showreel <span>${Math.round(catalog.showreelTo - catalog.showreelFrom)} secondi</span></a>`);
 region('apertura', openingHTML(catalog));
 region('clienti', clientsHTML(catalog));
-region('tutti-i-lavori', `<a href="projects/">Tutti i ${projects.length} lavori</a>`);
+region('tutti-i-lavori', `<a href="projects/">${tutti(projects.length)} lavori</a>`);
 region('lavori-scelti', featuredHTML(catalog));
 region('totale', totalHTML({channels, archives, views}));
 region('canali', channelsHTML({channels, archives, views}));
 region('confronto-color', compare(projects.find(p => p.slug === 'color-grading').compare[0]));
 region('foto-etna', picture('img/sagata/28.webp', {alt: 'Catania con l’Etna sullo sfondo, fotografia di Andrea Borzì', sizes: '(max-width:900px) 100vw, 60vw'}));
 index = index.replace(/<ul class="examples" data-works="([^"]*)">[\s\S]*?<\/ul>/g, (_, slugs) => `<ul class="examples" data-works="${slugs}">${examplesHTML(slugs.split(/\s+/), catalog)}</ul>`);
+index = index.replace(/"sameAs":\[[^\]]*\]/, () => `"sameAs":${JSON.stringify(profiles.map(([, url]) => url))}`);
 await writeFile('index.html', applyFit(index));
 
 // Pagine dei lavori, dei canali e indice completo.

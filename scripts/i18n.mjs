@@ -250,7 +250,7 @@ export const translations = {
 };
 
 // Parole uguali nelle due lingue: servono solo a non segnalarle come mancanti.
-const same = new Set(['Menu', 'WhatsApp', 'Email', 'YouTube', 'Instagram', 'English', 'Video', 'Views', 'Andrea', 'Borzì', 'Andrea Borzì', 'Ekklesia', 'borzi.andrea98@gmail.com', 'website', 'article', 'summary_large_image', 'Motion graphics', '3D', 'Catania', 'IT', 'Person', 'PostalAddress', 'Privacy & cookies']);
+const same = new Set(['Menu', 'WhatsApp', 'Email', 'YouTube', 'Instagram', 'LinkedIn', 'Behance', 'ArtStation', 'English', 'Video', 'Views', 'Andrea', 'Borzì', 'Andrea Borzì', 'Ekklesia', 'borzi.andrea98@gmail.com', 'website', 'article', 'summary_large_image', 'Motion graphics', '3D', 'Catania', 'IT', 'Person', 'PostalAddress', 'Privacy & cookies']);
 
 const months = {gennaio: 'January', febbraio: 'February', marzo: 'March', aprile: 'April', maggio: 'May', giugno: 'June', luglio: 'July', agosto: 'August', settembre: 'September', ottobre: 'October', novembre: 'November', dicembre: 'December'};
 const month = name => months[name] ?? months[Object.keys(months).find(full => full.startsWith(name))]?.slice(0, 3);
@@ -260,8 +260,8 @@ const upper = text => text[0].toUpperCase() + text.slice(1);
 
 // Frasi con numeri, date e titoli dentro.
 const rules = [
-  [/^Tutti i (\d+) lavori$/, (_, n) => `All ${n} projects`],
-  [/^Tutti i (\d+) video$/, (_, n) => `All ${n} videos`],
+  [/^Tutti (?:i|gli) (\d+) lavori$/, (_, n) => `All ${n} projects`],
+  [/^Tutti (?:i|gli) (\d+) video$/, (_, n) => `All ${n} videos`],
   [/^Salta i (\d+) video$/, (_, n) => `Skip the ${n} videos`],
   [/^(\d+) video$/, (_, n) => `${n} videos`],
   [/^(\d+) secondi$/, (_, n) => `${n} seconds`],

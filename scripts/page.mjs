@@ -7,8 +7,13 @@ export const site = {
   email: 'borzi.andrea98@gmail.com',
   whatsapp: 'https://api.whatsapp.com/send/?phone=393461407638',
   youtube: 'https://www.youtube.com/@iAkyy',
-  instagram: 'https://www.instagram.com/andreaborzi98/'
+  instagram: 'https://www.instagram.com/andreaborzi98/',
+  linkedin: 'https://www.linkedin.com/in/andreasborzi/',
+  behance: 'https://www.behance.net/andreaborzi',
+  artstation: 'https://www.artstation.com/andreaborzi'
 };
+// I profili in ordine: stanno nel piè di pagina e nei dati per i motori di ricerca.
+export const profiles = [['LinkedIn', site.linkedin], ['Behance', site.behance], ['ArtStation', site.artstation], ['YouTube', site.youtube], ['Instagram', site.instagram]];
 export const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 // La testina del logo: barra e triangolo, disegnati in CSS con le stesse proporzioni della favicon.
@@ -31,7 +36,7 @@ export function header({root = '', page = 'index.html', here = ''} = {}){
 export function footer({root = '', page = 'index.html'} = {}){
   const home = page === 'index.html';
   const contact = home ? '' : `<div class="foot-contact"><p><a href="${root || './'}#contatto">Raccontami il tuo progetto</a></p><p class="foot-ways"><a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${site.email}">${site.email}</a></p></div>`;
-  return `<footer class="foot"><div class="wrap">${contact}<ul class="foot-links"><li>Video editor e motion designer, Catania</li><li><a href="${site.youtube}" target="_blank" rel="noopener">YouTube</a></li><li><a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${root}privacy.html">Privacy e cookie</a></li><li><button type="button" data-revoke data-t-done="Contenuti esterni disattivati">Disattiva contenuti esterni</button><span id="privacy-status" role="status"></span></li><li><a href="#top">Torna su</a></li></ul><p class="sign" id="sign"><span class="sr">© ${new Date().getFullYear()} Andrea Borzì</span><span class="sign-name" aria-hidden="true">Andrea ${head} Borzì</span></p></div></footer>
+  return `<footer class="foot"><div class="wrap">${contact}<ul class="foot-links"><li>Video editor e motion designer, Catania</li>${profiles.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join('')}<li><a href="${root}privacy.html">Privacy e cookie</a></li><li><button type="button" data-revoke data-t-done="Contenuti esterni disattivati">Disattiva contenuti esterni</button><span id="privacy-status" role="status"></span></li><li><a href="#top">Torna su</a></li></ul><p class="sign" id="sign"><span class="sr">© ${new Date().getFullYear()} Andrea Borzì</span><span class="sign-name" aria-hidden="true">Andrea ${head} Borzì</span></p></div></footer>
 ${player}`;
 }
 
@@ -71,6 +76,8 @@ export function since(preposition, value){
 }
 // "sui 90 video" ma "sugli 89", "sugli 11": dipende da come si legge il numero.
 export const sui = n => `${/^(8\d*|11|11\d{3})$/.test(n) ? 'sugli' : 'sui'} ${n}`;
+// "Tutti i 45 lavori" ma "Tutti gli 11 video", con la stessa regola.
+export const tutti = n => `Tutti ${sui(n).startsWith('sugli') ? 'gli' : 'i'} ${n}`;
 export const shortDate = value => new Intl.DateTimeFormat('it-IT', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Rome'}).format(new Date(value));
 
 // Confronto con la testina: a sinistra la prima immagine, a destra la seconda.
